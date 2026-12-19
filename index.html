@@ -557,6 +557,14 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .footer-group li{margin:0}
 .footer-link{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 2px;font-family:inherit;font-size:14px;letter-spacing:-.02em;white-space:nowrap;font-weight:700;line-height:1.5;color:var(--sanin-ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .footer-link:active,.footer-link:hover{color:var(--sanin-coral-dark)}
+.footer-group--area{grid-column:1/-1;scroll-margin-top:88px}
+.footer-area-top{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:10px}
+.footer-area-top .footer-link{width:auto}
+.footer-area-regions{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;background:#fffdf8;border:1.5px solid var(--sanin-peach);border-radius:18px;padding:14px 16px 10px}
+.footer-area-region{margin-bottom:12px}
+.footer-area-region h4{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#a08b7a;margin-bottom:3px}
+.footer-area-link{display:block;padding:6px 2px;font-size:14px;font-weight:700;line-height:1.5;color:var(--sanin-ink);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.footer-area-link:active,.footer-area-link:hover{color:var(--sanin-coral-dark)}
 .footer-brand{margin-top:30px;padding-top:24px;border-top:1.5px solid var(--sanin-peach)}
 .footer-brand-name{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:900;color:var(--sanin-ink);line-height:1.4}
 .footer-brand-tag{font-size:13px;color:#765849;margin-top:5px;line-height:1.7}
@@ -579,6 +587,7 @@ body{background:#fffdf8;color:var(--sanin-ink)}
     <li><a class="drawer-item" href="index.html#upcomingSection"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>もうすぐのイベント</a></li>
     <li class="drawer-section-label">おでかけ情報</li>
     <li><a class="drawer-item" href="guide.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>観光ガイド</a></li>
+    <li><a class="drawer-item" href="#areaFooter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4"/><path d="M12 4h8l-2.5 3L20 10h-8"/><path d="M12 13H4l2.5 3L4 19h8"/></svg>市町村から探す</a></li>
     <li><a class="drawer-item" href="onsen.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6.5 11c0 3 1.5 5 5.5 5s5.5-2 5.5-5"/><path d="M5 6c0-1 .7-2 2-2 .5-1.5 2-2.5 3-2 .5-1 1.5-1.5 2.5-1 .8.4 1.5 1.2 1.5 2 1.2.1 2 1.1 2 2"/><path d="M5 6h14v5H5z"/></svg>♨ 温泉まとめ</a></li>
     <li><a class="drawer-item" href="index.html#iimonoSection"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>山陰のいいもの</a></li>
   </ul>
@@ -661,14 +670,59 @@ body{background:#fffdf8;color:var(--sanin-ink)}
             <li><button class="footer-link" data-foot-date="month">これから1か月のイベント</button></li>
           </ul>
         </nav>
-        <nav class="footer-group" aria-label="エリアから探す">
+        <nav class="footer-group footer-group--area" id="areaFooter" aria-label="エリアから探す">
           <h3>エリアから探す</h3>
-          <ul>
+          <ul class="footer-area-top">
             <li><a class="footer-link" href="guide.html#region-iwami">島根県</a></li>
             <li><a class="footer-link" href="guide.html#region-yonago">鳥取県</a></li>
-            <li><button class="footer-link" id="footAreaBtn">市町村から探す</button></li>
+            <li><button class="footer-link" id="footAreaBtn">イベントを市町村で絞る</button></li>
             <li><a class="footer-link" href="onsen.html">温泉まとめ</a></li>
           </ul>
+          <div class="footer-area-regions">
+            <div>
+              <div class="footer-area-region">
+                <h4>石見</h4>
+                <ul>
+                  <li><a class="footer-area-link" href="areas/masuda.html">益田市</a></li>
+                  <li><a class="footer-area-link" href="areas/hamada.html">浜田市</a></li>
+                  <li><a class="footer-area-link" href="areas/tsuwano.html">津和野町</a></li>
+                  <li><a class="footer-area-link" href="areas/oda.html">大田市</a></li>
+                  <li><a class="footer-area-link" href="areas/hagi.html">萩市</a></li>
+                </ul>
+              </div>
+              <div class="footer-area-region">
+                <h4>鳥取西部</h4>
+                <ul>
+                  <li><a class="footer-area-link" href="areas/yonago.html">米子市</a></li>
+                  <li><a class="footer-area-link" href="areas/sakaiminato.html">境港市</a></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="footer-area-region">
+                <h4>出雲・松江・隠岐</h4>
+                <ul>
+                  <li><a class="footer-area-link" href="areas/izumo.html">出雲市</a></li>
+                  <li><a class="footer-area-link" href="areas/matsue.html">松江市</a></li>
+                  <li><a class="footer-area-link" href="areas/okinoshima.html">隠岐の島町</a></li>
+                </ul>
+              </div>
+              <div class="footer-area-region">
+                <h4>鳥取中部</h4>
+                <ul>
+                  <li><a class="footer-area-link" href="areas/kurayoshi.html">倉吉市</a></li>
+                  <li><a class="footer-area-link" href="areas/yurihama.html">湯梨浜町</a></li>
+                </ul>
+              </div>
+              <div class="footer-area-region">
+                <h4>鳥取東部</h4>
+                <ul>
+                  <li><a class="footer-area-link" href="areas/tottori.html">鳥取市</a></li>
+                  <li><a class="footer-area-link" href="areas/chizu.html">智頭町</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </nav>
         <nav class="footer-group" aria-label="特集・ガイド">
           <h3>特集・ガイド</h3>
