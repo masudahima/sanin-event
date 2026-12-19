@@ -565,6 +565,10 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .footer-area-region h4{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#a08b7a;margin-bottom:3px}
 .footer-area-link{display:block;padding:6px 2px;font-size:14px;font-weight:700;line-height:1.5;color:var(--sanin-ink);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .footer-area-link:active,.footer-area-link:hover{color:var(--sanin-coral-dark)}
+.footer-group--site{grid-column:1/-1}
+.footer-group--site h3::before{background:var(--sanin-pink)}
+.footer-site-links{display:flex;flex-wrap:wrap;gap:0 22px}
+.footer-site-links .footer-link{width:auto}
 .footer-brand{margin-top:30px;padding-top:24px;border-top:1.5px solid var(--sanin-peach)}
 .footer-brand-name{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:900;color:var(--sanin-ink);line-height:1.4}
 .footer-brand-tag{font-size:13px;color:#765849;margin-top:5px;line-height:1.7}
@@ -738,6 +742,14 @@ body{background:#fffdf8;color:var(--sanin-ink)}
             <li><button class="footer-link" id="footSavedBtn">保存リスト</button></li>
             <li><a class="footer-link" href="#upcomingSection">もうすぐのイベント</a></li>
             <li><a class="footer-link" href="#topScreen">トップ（カレンダー）</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-group footer-group--site" aria-label="サイト情報">
+          <h3>サイト情報</h3>
+          <ul class="footer-site-links">
+            <li><a class="footer-link" href="about.html">運営者情報</a></li>
+            <li><a class="footer-link" href="contact.html">お問い合わせ</a></li>
+            <li><a class="footer-link" href="privacy.html">プライバシーポリシー</a></li>
           </ul>
         </nav>
       </div>
