@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>山陰の観光ガイド｜山陰イベントカレンダー</title>
-<meta name="description" content="石見・出雲・松江・隠岐・米子・倉吉・鳥取。島根県と鳥取県の7つの地域の名所・温泉・まち歩きを紹介する山陰の観光ガイドです。">
+<title>山陰の観光ガイド｜石見・出雲・松江・隠岐・鳥取の見どころ</title>
+<meta name="description" content="石見・出雲・松江・隠岐・米子境港・倉吉・鳥取。島根県と鳥取県7地域の代表スポット46件を写真付きで紹介。名物グルメ、温泉、イベントへの導線付きの山陰観光ガイドです。">
 <link rel="canonical" href="https://sanin-event.com/guide.html">
 <meta property="og:title" content="山陰の観光ガイド｜山陰イベントカレンダー">
-<meta property="og:description" content="石見・出雲・松江・隠岐・米子・倉吉・鳥取。島根県と鳥取県の7つの地域の名所・温泉・まち歩きを紹介します。">
+<meta property="og:description" content="島根県と鳥取県7地域の代表スポット46件を写真付きで紹介します。">
 <meta property="og:url" content="https://sanin-event.com/guide.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
@@ -18,17 +18,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--sanin-ink:#493126;--sanin-coral:#e85d4f;--sanin-coral-dark:#c74336;--sanin-orange:#f39c12;--sanin-pink:#f28bb4;--sanin-sky:#55aee0;--sanin-sky-dark:#17658f;--sanin-green:#79b94a;--sanin-green-dark:#477a2b;--sanin-yellow:#f6c945;--sanin-cream:#fff8ec;--sanin-peach:#f3d2bd}
+:root{--sanin-ink:#493126;--sanin-coral:#e85d4f;--sanin-coral-dark:#c74336;--sanin-orange:#f39c12;--sanin-pink:#f28bb4;--sanin-sky:#55aee0;--sanin-sky-dark:#17658f;--sanin-green:#79b94a;--sanin-yellow:#f6c945;--sanin-cream:#fff8ec;--sanin-peach:#f3d2bd}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fffdf8;color:var(--sanin-ink);font-size:14.5px;line-height:1.7}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .guide-header{background:linear-gradient(180deg,#d8f0e4,#eefaf1);border-bottom:1px solid #cdeeda;position:sticky;top:0;z-index:50}
-.guide-header-inner{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.guide-back{font-size:20px;font-weight:900;color:var(--sanin-ink);text-decoration:none;line-height:1;padding:4px 2px}
-.guide-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;color:var(--sanin-ink)}
-.guide-header-spacer{width:24px}
-.breadcrumb{font-size:13px;color:#8a6a58;margin:16px 2px 14px}
+.guide-header-inner{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.guide-back{font-size:20px;font-weight:900;color:var(--sanin-ink);text-decoration:none;line-height:1;padding:8px 6px}
+.guide-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900}
+.guide-header-spacer{width:32px}
+.breadcrumb{font-size:13px;color:#8a6a58;margin:16px 2px 10px}
 .breadcrumb a{color:var(--sanin-sky-dark);font-weight:700}
+.hero{background:var(--sanin-cream);border:1.5px solid var(--sanin-peach);border-radius:22px;padding:20px 18px;margin-bottom:16px}
+.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:25px;font-weight:900;line-height:1.4}
+.hero p{margin-top:8px;color:#5d4638}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-links a{background:#fff;border:1.5px solid var(--sanin-peach);border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px;color:var(--sanin-coral-dark);text-decoration:none}
 .map-card{background:#dff2fc;border:2px solid #a5d8f2;border-radius:24px;padding:8px 8px 12px}
 .map-stage{position:relative;border-radius:18px;overflow:hidden}
 .map-stage svg{display:block;width:100%;height:auto}
@@ -36,43 +42,55 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .map-label b{font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;line-height:1.2;display:block}
 .map-label small{display:block;font-size:11px;font-weight:700;color:#6d4f3d;line-height:1.25}
 .map-label .chev{width:26px;height:26px;border-radius:50%;background:#1f5c57;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:0 0 auto}
-.map-label:active{transform:translate(-50%,-50%) scale(.96)}
 .map-note{font-size:11.5px;color:#765849;margin-top:10px;padding:0 4px}
-.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.find-btn{display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;border:1.5px solid #f3d2bd;border-radius:16px;padding:15px 14px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;color:var(--sanin-sky-dark);text-decoration:none;box-shadow:0 2px 0 rgba(232,93,79,.10)}
-.find-btn .ico{font-size:17px;line-height:1}
-.find-btn.soon{color:#b09a8a;background:#fffaf2}
-.find-btn .soon-tag{margin-left:auto;font-size:10px;font-weight:900;color:#b45309;background:#fff0d6;border-radius:999px;padding:2px 8px}
-.section-head{margin:34px 2px 14px}
+.region-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.region-nav a{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:14px;color:#fff;background:var(--rc);border-radius:999px;padding:9px 16px;text-decoration:none;box-shadow:0 2px 0 rgba(73,49,38,.18)}
+.section-head{margin:30px 2px 6px}
 .section-en{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--sanin-coral-dark)}
-.section-ja{font-family:'Zen Maru Gothic',sans-serif;font-size:23px;font-weight:900;line-height:1.35}
-.section-lead{font-size:13.5px;color:#765849;margin-top:4px}
-.region-card{background:#fff;border:1.5px solid #f3d2bd;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 3px 0 rgba(232,93,79,.10);scroll-margin-top:76px}
-.region-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.region-name{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:900}
-.region-area{font-size:11.5px;font-weight:900;color:#fff;border-radius:999px;padding:3px 10px}
-.region-text{margin-top:8px;font-size:14px;line-height:1.8;color:#5d4638}
-.region-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.region-tags span{font-size:12px;font-weight:700;color:#765849;background:var(--sanin-cream);border:1px solid #f3d2bd;border-radius:999px;padding:4px 11px}
-.region-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;color:var(--sanin-sky-dark);text-decoration:none}
+.section-ja{font-family:'Zen Maru Gothic',sans-serif;font-size:23px;font-weight:900}
+.region{background:#fff;border:1.5px solid var(--sanin-peach);border-radius:22px;padding:0 16px 18px;margin:22px 0;box-shadow:0 3px 0 rgba(232,93,79,.10);scroll-margin-top:76px;overflow:hidden}
+.region-band{margin:0 -16px;padding:14px 18px;background:var(--rc);color:#fff;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.region-band h3{font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:900}
+.region-band span{font-size:12px;font-weight:900;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 11px}
+.region-text{margin-top:14px;color:#5d4638;line-height:1.85}
+.sub-head{font-family:'Zen Maru Gothic',sans-serif;font-size:17px;font-weight:900;margin:20px 0 10px;padding-left:10px;border-left:5px solid var(--rc)}
+.spot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spot-card{border:1.5px solid #f0e2d4;border-radius:16px;overflow:hidden;background:#fffdf8;display:flex;flex-direction:column}
+.spot-photo{display:block;aspect-ratio:4/3;background:#e8f4fa}
+.spot-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.spot-body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.spot-city{font-size:11px;font-weight:900;color:var(--rc)}
+.spot-name{font-family:'Zen Maru Gothic',sans-serif;font-size:15.5px;font-weight:900;line-height:1.4;margin:2px 0 4px}
+.spot-desc{font-size:12.5px;line-height:1.65;color:#5d4638;flex:1}
+.spot-src{font-size:10px;color:#a08a78;margin-top:8px;line-height:1.5}
+.spot-link{margin-top:6px;font-size:12.5px;font-weight:900;color:var(--sanin-sky-dark);text-decoration:none}
+.gourmet{list-style:none;display:grid;gap:8px}
+.gourmet li{background:var(--sanin-cream);border:1px solid var(--sanin-peach);border-radius:14px;padding:10px 14px}
+.gourmet b{font-family:'Zen Maru Gothic',sans-serif;margin-right:8px}
+.gourmet span{font-size:13px;color:#5d4638}
+.access{margin-top:16px;font-size:13px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.access b{font-family:'Zen Maru Gothic',sans-serif}
+.access span{background:#eef7fd;border:1px solid #c4e3f5;color:var(--sanin-sky-dark);font-weight:700;border-radius:999px;padding:4px 11px;font-size:12px}
+.region-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.region-links a{flex:1 1 30%;text-align:center;background:var(--rc);color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:13px;border-radius:14px;padding:12px 6px;text-decoration:none}
 .footer-note{font-size:11.5px;color:#8a6a58;margin-top:26px;line-height:1.8}
 .footer-back{display:inline-block;margin-top:18px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:var(--sanin-coral-dark);text-decoration:none}
+@media(max-width:420px){.spot-grid{grid-template-columns:1fr 1fr;gap:9px}.spot-desc{font-size:12px}}
 </style>
 </head>
 <body>
-<header class="guide-header">
-  <div class="guide-header-inner">
-    <a class="guide-back" href="index.html" aria-label="トップに戻る">←</a>
-    <p class="guide-header-title">◎ 山陰の観光ガイド</p>
-    <span class="guide-header-spacer" aria-hidden="true"></span>
-  </div>
-</header>
-
+<header class="guide-header"><div class="guide-header-inner">
+<a class="guide-back" href="index.html" aria-label="トップに戻る">←</a>
+<p class="guide-header-title">◎ 山陰の観光ガイド</p><span class="guide-header-spacer"></span>
+</div></header>
 <main class="wrap">
-  <p class="breadcrumb"><a href="index.html">ホーム</a> ／ 山陰の観光ガイド</p>
-
-  <!-- 地図風エリア選択（自作の簡略地図） -->
-  <section class="map-card" aria-label="地域を選ぶ">
+<p class="breadcrumb"><a href="index.html">ホーム</a> ／ 山陰の観光ガイド</p>
+<section class="hero">
+<h1>島根と鳥取、7つの地域をめぐる</h1>
+<p>石見銀山と津和野、出雲大社、松江城、隠岐の島々、大山と境港、倉吉の白壁土蔵、鳥取砂丘。山陰の代表スポット46件を、地域ごとに写真付きで紹介します。イベントや温泉とあわせて、おでかけの計画にどうぞ。</p>
+<div class="hero-links"><a href="index.html#list">イベントを探す</a><a href="onsen.html">温泉まとめ</a><a href="iimono.html">山陰のいいもの</a></div>
+</section>
+<section class="map-card" aria-label="地域を選ぶ">
     <div class="map-stage">
       <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="山陰の簡略地図">
         <rect width="360" height="320" fill="#9fd7f2"/>
@@ -110,72 +128,325 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
     </div>
     <p class="map-note">地域名をタップすると、その地域の紹介へ移動します。地図は簡略図です。</p>
   </section>
-
-  <!-- 探し方ボタン -->
-  <nav class="find-grid" aria-label="探し方">
-    <a class="find-btn" href="#regions"><span class="ico">◎</span>地域から探す</a>
-    <a class="find-btn" href="index.html"><span class="ico">▦</span>街の名前から探す</a>
-    <a class="find-btn" href="index.html#iimonoSection"><span class="ico">✿</span>食事・お土産</a>
-    <span class="find-btn soon" aria-disabled="true"><span class="ico">⇢</span>行き方から探す<span class="soon-tag">準備中</span></span>
-  </nav>
-
-  <div class="section-head" id="regions">
-    <span class="section-en">REGIONS</span>
-    <h2 class="section-ja">7つの地域</h2>
-    <p class="section-lead">島根県と鳥取県を、7つの地域に分けて紹介します。</p>
-  </div>
-
-  <article class="region-card" id="region-iwami">
-    <div class="region-head"><h3 class="region-name">石見</h3><span class="region-area" style="background:#79b94a">島根西部</span></div>
-    <p class="region-text">島根県の西側。世界遺産の石見銀山、城下町の津和野、港町の浜田など、歴史と海の幸がそろう地域です。石見神楽も各地で受け継がれています。</p>
-    <div class="region-tags"><span>石見銀山</span><span>津和野</span><span>浜田</span><span>益田</span><span>石見神楽</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-izumo">
-    <div class="region-head"><h3 class="region-name">出雲</h3><span class="region-area" style="background:#f28bb4">島根中部</span></div>
-    <p class="region-text">出雲大社を中心とした神話の里。宍道湖の西側に広がり、出雲そばやぜんざいなど、食の名物も多い地域です。</p>
-    <div class="region-tags"><span>出雲大社</span><span>宍道湖</span><span>出雲そば</span><span>日御碕</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-matsue">
-    <div class="region-head"><h3 class="region-name">松江</h3><span class="region-area" style="background:#55aee0">島根東部</span></div>
-    <p class="region-text">島根県の県庁所在地。松江城と城下町のまち並み、宍道湖に沈む夕日、茶の湯の文化が楽しめます。玉造温泉もこの地域です。</p>
-    <div class="region-tags"><span>松江城</span><span>宍道湖の夕日</span><span>玉造温泉</span><span>堀川めぐり</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-oki">
-    <div class="region-head"><h3 class="region-name">隠岐</h3><span class="region-area" style="background:#f39c12">隠岐</span></div>
-    <p class="region-text">日本海に浮かぶ離島。島前と島後に分かれ、断崖や海食洞などの景色と、島ならではの暮らしが残っています。船や飛行機で渡ります。</p>
-    <div class="region-tags"><span>島前</span><span>島後</span><span>ジオパーク</span><span>海の幸</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-yonago">
-    <div class="region-head"><h3 class="region-name">米子</h3><span class="region-area" style="background:#e85d4f">鳥取西部</span></div>
-    <p class="region-text">鳥取県の西側で、大山への玄関口。皆生温泉や境港の魚市場など、海と山の両方を楽しめる地域です。</p>
-    <div class="region-tags"><span>大山</span><span>皆生温泉</span><span>境港</span><span>水木しげるロード</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-kurayoshi">
-    <div class="region-head"><h3 class="region-name">倉吉</h3><span class="region-area" style="background:#a06bc4">鳥取中部</span></div>
-    <p class="region-text">鳥取県の真ん中。白壁土蔵群のまち並みや三朝温泉があり、二十世紀梨の産地としても知られています。</p>
-    <div class="region-tags"><span>白壁土蔵群</span><span>三朝温泉</span><span>二十世紀梨</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <article class="region-card" id="region-tottori">
-    <div class="region-head"><h3 class="region-name">鳥取</h3><span class="region-area" style="background:#2f9e8f">鳥取東部</span></div>
-    <p class="region-text">鳥取県の県庁所在地。鳥取砂丘をはじめ、賀露港の海鮮や温泉など、東部の中心としてにぎわう地域です。</p>
-    <div class="region-tags"><span>鳥取砂丘</span><span>賀露港</span><span>鳥取城跡</span><span>温泉</span></div>
-    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
-  </article>
-
-  <p class="footer-note">紹介文は概要です。営業時間や料金などは変わることがあるため、お出かけ前に公式ページでご確認ください。</p>
-  <a class="footer-back" href="index.html">← トップに戻る</a>
+<nav class="region-nav" aria-label="地域へ移動"><a href="#region-iwami" style="--rc:#79b94a">石見</a><a href="#region-izumo" style="--rc:#f28bb4">出雲</a><a href="#region-matsue" style="--rc:#55aee0">松江</a><a href="#region-oki" style="--rc:#f39c12">隠岐</a><a href="#region-yonago" style="--rc:#e85d4f">米子・境港</a><a href="#region-kurayoshi" style="--rc:#a06bc4">倉吉</a><a href="#region-tottori" style="--rc:#2f9e8f">鳥取</a></nav>
+<div class="section-head" id="regions"><span class="section-en">REGIONS</span><h2 class="section-ja">地域ごとの見どころ</h2></div>
+<article class="region" id="region-iwami" style="--rc:#79b94a">
+<div class="region-band"><h3>石見</h3><span>島根西部</span></div>
+<p class="region-text">島根県の西側、石見の国。世界遺産・石見銀山のある大田、港町・浜田、城下町・津和野まで、歴史のあるまちと日本海の景色が続きます。石見神楽や温泉津温泉など、土地に根づいた文化も濃い地域です。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/pickup/35012.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2022/05/iwamiginzan_ryugenjimabu.jpg" alt="石見銀山" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">大田市</p><h4 class="spot-name">石見銀山</h4>
+<p class="spot-desc">16〜17世紀に大量の銀を産出し、2007年に世界遺産に登録された鉱山遺跡。坑道跡の銀山地区と、江戸時代の面影を残す大森の町並みをあわせて歩くのがおすすめです。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/pickup/35012.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/destination/20244" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2023/02/4460-tuwanotonomatidoori-004-e1583742880571.jpg" alt="津和野 殿町通り" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">津和野町</p><h4 class="spot-name">津和野 殿町通り</h4>
+<p class="spot-desc">白壁の土塀と掘割に泳ぐ鯉が印象的な、城下町津和野の中心の通り。初夏には掘割の花菖蒲も見どころで、史跡や土産店が集まっています。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/destination/20244" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://taikodani.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/1154-taikodaniinarijinjya-001-e1584854591746.jpg" alt="太皷谷稲成神社" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">津和野町</p><h4 class="spot-name">太皷谷稲成神社</h4>
+<p class="spot-desc">1773年に京都・伏見稲荷から祀られた、日本五大稲荷の一つに数えられる神社。約1,000本の朱塗りの鳥居が連なる参道を登って参拝します。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://taikodani.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://aquas.or.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/3579-simanekaiyoukanakuasu-001-e1585006202879.jpg" alt="しまね海洋館アクアス" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">浜田市</p><h4 class="spot-name">しまね海洋館アクアス</h4>
+<p class="spot-desc">石見海浜公園内にある中四国最大級の水族館。シロイルカの「幸せのバブルリング」やペンギン館、サメの大水槽など見どころが多い施設です。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://aquas.or.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.city.hamada.shimane.jp/www/contents/1392960867458/index.html" target="_blank" rel="noopener"><img src="https://www.city.hamada.shimane.jp/www/contents/1392960867458/simple/05.jpg" alt="石見畳ヶ浦" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">浜田市</p><h4 class="spot-name">石見畳ヶ浦</h4>
+<p class="spot-desc">国の天然記念物に指定された海岸で、畳を敷き詰めたように見える岩棚「千畳敷」が広がります。約1,600万年前の地層に貝や流木などの化石が見られます。</p>
+<p class="spot-src">写真：浜田市公式サイト</p>
+<a class="spot-link" href="https://www.city.hamada.shimane.jp/www/contents/1392960867458/index.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/pickup/35514.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2023/02/yunotsu_onsen_ec02-scaled.jpg" alt="温泉津温泉" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">大田市</p><h4 class="spot-name">温泉津温泉</h4>
+<p class="spot-desc">石見銀山の銀の積出港として栄えた港町に残る温泉街。赤い石州瓦の町並みは重要伝統的建造物群保存地区に選定され、共同浴場の薬師湯などがあります。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/pickup/35514.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/destination/20287" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/3-sanbesan_05.jpg" alt="三瓶山" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">大田市</p><h4 class="spot-name">三瓶山</h4>
+<p class="spot-desc">男三瓶山を主峰に複数の峰が火口跡を囲む国立公園の山。西の原の草原や登山、山麓の三瓶温泉など、自然と温泉をあわせて楽しめます。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/destination/20287" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>どんちっちノドグロ（浜田市）</b><span>浜田港に水揚げされる脂ののったアカムツで、煮付けや塩焼き、干物で味わう石見の代表的な魚です。</span></li><li><b>赤てん（浜田市）</b><span>魚のすり身に赤唐辛子を練り込み、パン粉をつけて揚げた浜田の練り物。ピリッとした辛さが特徴です。</span></li><li><b>源氏巻（津和野町）</b><span>薄く焼いた生地で小豆餡を包んだ津和野の銘菓。町内の菓子店ごとに味わいが少しずつ違います。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>浜田駅・益田駅</span><span>萩・石見空港</span><span>特急スーパーおき</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-izumo" style="--rc:#f28bb4">
+<div class="region-band"><h3>出雲</h3><span>島根中部</span></div>
+<p class="region-text">出雲大社を中心とした神話の里。稲佐の浜や日御碕など海辺の景色も多く、宍道湖の西側に広がります。出雲そばやぜんざいなど、食の名物もそろっています。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://izumooyashiro.or.jp/" target="_blank" rel="noopener"><img src="https://izumo-kankou.gr.jp/files/w016_2019012816412977702.jpg" alt="出雲大社" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">出雲大社</h4>
+<p class="spot-desc">大国主大神を祀り、縁結びの神様として知られる古社です。松の参道を進んで拝殿や御本殿を巡る参拝が、出雲旅の中心になります。</p>
+<p class="spot-src">写真：出雲観光協会公式ホームページ（出雲大社ページ掲載写真）</p>
+<a class="spot-link" href="https://izumooyashiro.or.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.izumo-kankou.gr.jp/677" target="_blank" rel="noopener"><img src="https://www.izumo-kankou.gr.jp/files/w016_2018121219033114423.jpg" alt="出雲日御碕灯台" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">出雲日御碕灯台</h4>
+<p class="spot-desc">島根半島の西端の断崖に立つ白亜の灯台で、1903年に設置されました。高さ43.65mの石造灯台として日本一の高さを誇り、展望台からは日本海を見渡せます。</p>
+<p class="spot-src">写真：出雲観光協会公式ホームページ（出雲日御碕灯台ページ掲載写真）</p>
+<a class="spot-link" href="https://www.izumo-kankou.gr.jp/677" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.izumo-kankou.gr.jp/213" target="_blank" rel="noopener"><img src="https://www.izumo-kankou.gr.jp/files/w016_20220611164859202.jpg" alt="稲佐の浜" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">稲佐の浜</h4>
+<p class="spot-desc">出雲大社の西にある砂浜で、国譲り神話の舞台として知られます。神在月には八百万の神々を迎える神迎神事が行われ、弁天島を望む夕景も見どころです。</p>
+<p class="spot-src">写真：出雲観光協会公式ホームページ（稲佐の浜ページ掲載写真）</p>
+<a class="spot-link" href="https://www.izumo-kankou.gr.jp/213" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.shimane-winery.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/2191-wainari-001.jpg" alt="島根ワイナリー" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">島根ワイナリー</h4>
+<p class="spot-desc">出雲大社からほど近い観光ワイナリーで、ワイン造りの見学や試飲が楽しめます。島根ワインや地元の特産品の買い物、食事の立ち寄りにも便利です。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト、島根ワイナリーページ掲載写真）</p>
+<a class="spot-link" href="https://www.shimane-winery.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://former-taisha-station.jp/" target="_blank" rel="noopener"><img src="https://former-taisha-station.jp/site/wp-content/themes/Taishaeki/img/top/fv1.jpg" alt="旧大社駅" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">旧大社駅</h4>
+<p class="spot-desc">旧JR大社線の終着駅だった駅舎で、現在の建物は1924年に改築されました。純日本風の木造平屋建ては国の重要文化財に指定されています。</p>
+<p class="spot-src">写真：重要文化財「旧大社駅」公式ホームページ掲載写真</p>
+<a class="spot-link" href="https://former-taisha-station.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://mankusenjinja.jp/" target="_blank" rel="noopener"><img src="https://mankusenjinja.jp/wp2025/wp-content/uploads/2019/04/M_04_Mainimg_2.jpg" alt="万九千神社" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">出雲市</p><h4 class="spot-name">万九千神社</h4>
+<p class="spot-desc">出雲に集まった八百万の神々が最後に立ち寄り、直会をして旅立つと伝わる神社です。斐伊川近くの静かな境内で、神在月の物語の締めくくりに触れられます。</p>
+<p class="spot-src">写真：万九千神社公式ホームページ掲載写真</p>
+<a class="spot-link" href="https://mankusenjinja.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>出雲そば</b><span>甘皮まで挽く挽きぐるみのそば粉で色が黒く香りが強いのが特徴。冷たい割子そばと温かい釜揚げそばがあり、どちらもそばに直接つゆをかけて食べます。</span></li><li><b>出雲ぜんざい</b><span>神在祭で食べられていた「神在餅」が語源とされる、出雲発祥といわれる甘味。神門通り周辺では抹茶ぜんざいなど工夫を凝らした一杯も楽しめます。</span></li><li><b>のどぐろ</b><span>島根の海を代表する魚で、出雲大社周辺では串焼きやのどぐろ丼が名物です。脂ののった身の旨みを味わえます。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>出雲市駅</span><span>出雲縁結び空港</span><span>一畑電車</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-matsue" style="--rc:#55aee0">
+<div class="region-band"><h3>松江</h3><span>島根東部</span></div>
+<p class="region-text">島根県の県庁所在地で、松江城と城下町のまち並みが残る水の都。宍道湖に沈む夕日や堀川めぐり、茶の湯の文化、玉造温泉まで、まち歩きと湯めぐりが楽しめます。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://www.matsue-castle.jp/" target="_blank" rel="noopener"><img src="https://www.matsue-castle.jp/theme/matsue-castle/img/top/top_highlight_ph_01.jpg" alt="松江城" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">松江城</h4>
+<p class="spot-desc">国宝に指定された天守を持つ松江のシンボルです。天守からは宍道湖や城下町を一望でき、周辺の堀や武家屋敷の散策と合わせて楽しめます。</p>
+<p class="spot-src">写真：松江城公式ホームページ掲載写真</p>
+<a class="spot-link" href="https://www.matsue-castle.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.matsue-horikawameguri.jp/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/3315-horikawameguri-006.jpg" alt="ぐるっと松江堀川めぐり" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">ぐるっと松江堀川めぐり</h4>
+<p class="spot-desc">松江城を囲む内堀・外堀を小さな船で約50分かけて巡る遊覧船です。低い橋の下では船の屋根を下げる名物の「屋根下げ」も体験できます。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト、ぐるっと松江堀川めぐりページ掲載写真）</p>
+<a class="spot-link" href="https://www.matsue-horikawameguri.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://tamayado.com/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/363-tamazukurionsen_012.jpg" alt="玉造温泉" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">玉造温泉</h4>
+<p class="spot-desc">玉湯川沿いに旅館が並ぶ温泉地で、美肌の湯として知られます。温泉街の散策や足湯を楽しみながら、ゆったり滞在するのに向いています。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト、玉造温泉ページ掲載写真）</p>
+<a class="spot-link" href="https://tamayado.com/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.yuushien.com/" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2024/12/yushien_botan.jpeg" alt="日本庭園 由志園" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">日本庭園 由志園</h4>
+<p class="spot-desc">中海に浮かぶ大根島にある池泉回遊式の日本庭園です。牡丹の名所として知られ、池に牡丹を浮かべる「池泉牡丹」の季節は特に華やかです。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト、由志園ページ掲載写真）</p>
+<a class="spot-link" href="https://www.yuushien.com/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.adachi-museum.or.jp/" target="_blank" rel="noopener"><img src="https://www.adachi-museum.or.jp/admin/wp-content/themes/adachi_museum/assets/img/common/ogp.png" alt="足立美術館" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">安来市</p><h4 class="spot-name">足立美術館</h4>
+<p class="spot-desc">安来市にありますが、松江圏の観光と合わせて訪れる人が多い美術館です。横山大観をはじめとする日本画と、手入れの行き届いた日本庭園の調和が魅力です。</p>
+<p class="spot-src">写真：足立美術館公式ホームページ掲載写真</p>
+<a class="spot-link" href="https://www.adachi-museum.or.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.hearn-museum-matsue.jp/" target="_blank" rel="noopener"><img src="https://www.hearn-museum-matsue.jp/img/museum_gate_800.jpg" alt="小泉八雲記念館" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">小泉八雲記念館</h4>
+<p class="spot-desc">『怪談』などで知られる小泉八雲（ラフカディオ・ハーン）の記念館です。遺愛品や直筆原稿の展示を通して、松江で過ごした八雲の生涯や作品に触れられます。</p>
+<p class="spot-src">写真：小泉八雲記念館公式ホームページ掲載写真</p>
+<a class="spot-link" href="https://www.hearn-museum-matsue.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/pickup/7023.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2018/07/lake_shinji_sunset_spot_i.jpg" alt="宍道湖夕日スポット（とるぱ）" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">松江市</p><h4 class="spot-name">宍道湖夕日スポット（とるぱ）</h4>
+<p class="spot-desc">宍道湖に沈む夕日を眺めるために整備された湖畔の鑑賞スポットです。湖に浮かぶ嫁ヶ島のシルエットと夕空が重なる景色が松江らしい一枚になります。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト、宍道湖の夕日鑑賞スポットガイド掲載写真）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/pickup/7023.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>宍道湖産大和しじみ</b><span>汽水湖の宍道湖で育つヤマトシジミは身が肉厚で旨みが濃いのが特徴。しじみ汁や佃煮などで味わえます。</span></li><li><b>松江名物鯛めし</b><span>温かいご飯に鯛のそぼろや卵などを盛り付け、特製のだしをかけてお茶漬けのように食べる松江の郷土料理です。</span></li><li><b>松江の和菓子と抹茶</b><span>松平不昧公の茶の湯文化に育まれた和菓子が名物で、若草や山川などが知られます。抹茶と合わせて城下町らしいひと休みができます。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>松江駅</span><span>宍道湖温泉・玉造温泉</span><span>ぐるっと松江レイクラインバス</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-oki" style="--rc:#f39c12">
+<div class="region-band"><h3>隠岐</h3><span>離島</span></div>
+<p class="region-text">日本海に浮かぶ離島で、島前（西ノ島・海士・知夫）と島後（隠岐の島町）に分かれます。摩天崖や国賀海岸、ローソク島など、海と島がつくった景色が見どころです。船や飛行機で渡ります。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://www.town.nishinoshima.shimane.jp/midokoro/miru/" target="_blank" rel="noopener"><img src="https://www.town.nishinoshima.shimane.jp/images/original/20160228131735405.jpg" alt="摩天崖" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">西ノ島町</p><h4 class="spot-name">摩天崖</h4>
+<p class="spot-desc">国賀海岸にそびえる海抜257mの大絶壁で、崖の上には牛や馬が放牧される草地が広がります。日本海を見下ろす眺めは隠岐を代表する絶景です。</p>
+<p class="spot-src">写真：西ノ島町公式サイト</p>
+<a class="spot-link" href="https://www.town.nishinoshima.shimane.jp/midokoro/miru/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/destination/20276" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/0174-kunigakaigan-002.jpg" alt="国賀海岸" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">西ノ島町</p><h4 class="spot-name">国賀海岸</h4>
+<p class="spot-desc">西ノ島の西海岸に断崖や奇岩が続く、隠岐ユネスコ世界ジオパークを代表する景勝地。摩天崖やアーチ状の通天橋などを陸と海の両方から楽しめます。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/destination/20276" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/pickup/9806.html" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/02/oki_candlestick_pleasure_cruise_01.jpg" alt="ローソク島" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">隠岐の島町</p><h4 class="spot-name">ローソク島</h4>
+<p class="spot-desc">島後の沖合に立つ高さ約20mの奇岩で、夕日が先端に重なると巨大なローソクに火が灯ったように見えます。その瞬間は遊覧船から眺めるのが定番です。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/pickup/9806.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.e-oki.net/features/12698/" target="_blank" rel="noopener"><img src="https://visit-okiislands.e-oki.net/wp/wp-content/uploads/2024/03/220606_OKI_0459-mizuwakasu-900x600.jpg" alt="水若酢神社" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">隠岐の島町</p><h4 class="spot-name">水若酢神社</h4>
+<p class="spot-desc">隠岐国の一宮とされる由緒ある神社で、本殿は隠岐独特の建築様式「隠岐造」で建てられています。境内には相撲場もあり、島の歴史を感じられます。</p>
+<p class="spot-src">写真：隠岐の島旅（e-oki.net）</p>
+<a class="spot-link" href="https://www.e-oki.net/features/12698/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://chibu-vill.note.jp/n/n6528541756c8" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2025/02/sekiheki_oki_2025.jpg" alt="赤壁" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">知夫村</p><h4 class="spot-name">赤壁</h4>
+<p class="spot-desc">知夫里島の西海岸に約1km続く断崖で、赤や白、黒など色の異なる岩層が重なって見えます。国の名勝・天然記念物で、火山活動の痕跡を伝えるジオスポットです。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://chibu-vill.note.jp/n/n6528541756c8" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kankou-shimane.com/destination/20297" target="_blank" rel="noopener"><img src="https://www.kankou-shimane.com/jp/wp-content/uploads/2020/03/0132-dangyounotaki-006.jpg" alt="壇鏡の滝" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">隠岐の島町</p><h4 class="spot-name">壇鏡の滝</h4>
+<p class="spot-desc">岩壁の中央にある壇鏡神社の両側に、雄滝と雌滝が流れ落ちる名瀑。日本の滝百選と日本名水百選に選ばれ、杉並木の参道も見どころです。</p>
+<p class="spot-src">写真：しまね観光ナビ（島根県公式観光情報サイト）</p>
+<a class="spot-link" href="https://www.kankou-shimane.com/destination/20297" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>隠岐の岩がき</b><span>隠岐の海で育つ大ぶりの牡蠣で、濃厚な旨みが楽しめる島の名物です。</span></li><li><b>隠岐牛</b><span>隠岐で生まれ育った黒毛和牛のブランドで、島外ではなかなか味わえない希少な牛肉です。</span></li><li><b>隠岐そば</b><span>つなぎを使わない十割そばに、焼きさばやあごの出汁を合わせる隠岐の郷土料理です。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>七類港・境港からフェリー</span><span>隠岐空港</span><span>島内バス・レンタカー</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-yonago" style="--rc:#e85d4f">
+<div class="region-band"><h3>米子・境港</h3><span>鳥取西部</span></div>
+<p class="region-text">鳥取県の西側で、大山への玄関口。境港の水木しげるロードや魚市場、皆生温泉など、海と山の両方を楽しめる地域です。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://tourismdaisen.com/" target="_blank" rel="noopener"><img src="https://tourismdaisen.com/user/filer_public_thumbnails/filer_public/06/0e/060ebc28-0557-4204-bf87-c2dae068c403/top_main_visual.jpg__1300x650_q95_subject_location-600%2C300_subsampling-2.jpg" alt="大山（大山寺・大神山神社奥宮）" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">大山町</p><h4 class="spot-name">大山（大山寺・大神山神社奥宮）</h4>
+<p class="spot-desc">山陰を代表する霊峰・大山の中腹に、古刹の大山寺と大神山神社奥宮が鎮まります。苔むした石畳の参道をたどる散策は、登山とはまた違う大山の楽しみ方です。</p>
+<p class="spot-src">写真：大山観光局公式サイト（鳥取大山観光ガイド）トップのメインビジュアル</p>
+<a class="spot-link" href="https://tourismdaisen.com/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://mizuki.sakaiminato.net/road/" target="_blank" rel="noopener"><img src="https://mizuki.sakaiminato.net/user/common2024/images/road/photo_hiru01.jpg" alt="水木しげるロード" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">境港市</p><h4 class="spot-name">水木しげるロード</h4>
+<p class="spot-desc">境港出身の漫画家・水木しげるの世界をテーマにした通りで、JR境港駅から水木しげる記念館へ続く約800mに妖怪のブロンズ像が並びます。夜は像のライトアップと妖怪の影絵照明も楽しめます。</p>
+<p class="spot-src">写真：境港観光協会 水木しげるロード公式ページ（alt「昼の水木しげるロード」）</p>
+<a class="spot-link" href="https://mizuki.sakaiminato.net/road/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.kaike-onsen.com/" target="_blank" rel="noopener"><img src="https://www.kaike-onsen.com/images/top/img_07_pc.jpg" alt="皆生温泉" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">米子市</p><h4 class="spot-name">皆生温泉</h4>
+<p class="spot-desc">弓ヶ浜半島の付け根、日本海に面した温泉地です。海の浅瀬に湧く湯を漁師が見つけたのが始まりとされ、塩分を含む「塩の温泉」として知られています。温泉街の目の前には白砂の海岸が広がります。</p>
+<p class="spot-src">写真：皆生温泉旅館組合公式サイト（alt「皆生温泉」）</p>
+<a class="spot-link" href="https://www.kaike-onsen.com/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.tottorihanakairou.or.jp/" target="_blank" rel="noopener"><img src="https://www.tottorihanakairou.or.jp/user/common/images/ogp_image.jpg" alt="とっとり花回廊" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">南部町</p><h4 class="spot-name">とっとり花回廊</h4>
+<p class="spot-desc">大山を望む日本最大級のフラワーパークです。ガラス温室のフラワードームと屋根付きの展望回廊を中心に、四季折々の花壇が広がり、雨の日でもゆっくり回れます。</p>
+<p class="spot-src">写真：とっとり花回廊公式サイトのOGP画像</p>
+<a class="spot-link" href="https://www.tottorihanakairou.or.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.yonago-navi.jp/yonago/shitamachi/sightseeing/yonago-castle-trace/" target="_blank" rel="noopener"><img src="https://www.yonago-navi.jp/f/7594/7596.jpg" alt="米子城跡" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">米子市</p><h4 class="spot-name">米子城跡</h4>
+<p class="spot-desc">湊山の山上に残る国指定史跡で、かつては五重の天守と四重の副天守を持つ壮麗な城でした。建物は失われましたが石垣がよく残り、天守台からは大山・中海・日本海・市街地を一望できます。</p>
+<p class="spot-src">写真：米子観光ナビ（米子市観光協会）米子城跡ページ（alt「米子城全体」）</p>
+<a class="spot-link" href="https://www.yonago-navi.jp/yonago/shitamachi/sightseeing/yonago-castle-trace/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.yumeminatotower.gr.jp/" target="_blank" rel="noopener"><img src="https://www.yumeminatotower.gr.jp/wp-content/themes/original/images/index_bigimg1.jpg" alt="夢みなとタワー" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">境港市</p><h4 class="spot-name">夢みなとタワー</h4>
+<p class="spot-desc">境港のウォーターフロントに建つガラス張りの展望タワーです。展望室からは日本海・大山・中海をぐるりと見渡せ、港町の景色を一望できるランドマークです。</p>
+<p class="spot-src">写真：夢みなとタワー公式ホームページ（alt「夢みなとタワー」）</p>
+<a class="spot-link" href="https://www.yumeminatotower.gr.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>境港のカニ（松葉ガニ・紅ズワイガニ）</b><span>冬の松葉ガニと、甘みのある紅ズワイガニが境港の代表格。市場や直売所、飲食店で旬のカニを味わえます。</span></li><li><b>白ねぎ</b><span>弓ヶ浜半島の砂地で育つ特産で、加熱すると甘みが引き立ちます。白ねぎを主役にした鍋料理も地元で親しまれています。</span></li><li><b>いただき（ののこ飯）</b><span>弓ヶ浜半島に伝わる郷土料理で、三角形の油揚げに生米と野菜を詰めてだし汁で炊き上げます。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>米子駅・境港駅</span><span>米子鬼太郎空港</span><span>大山へバス</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-kurayoshi" style="--rc:#a06bc4">
+<div class="region-band"><h3>倉吉</h3><span>鳥取中部</span></div>
+<p class="region-text">鳥取県の真ん中。倉吉の白壁土蔵群、三朝温泉、三徳山の投入堂など、まち並みと温泉と山の信仰がそろいます。二十世紀梨の産地としても知られています。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/" target="_blank" rel="noopener"><img src="https://www.kurayoshi-kankou.jp/wp-content/uploads/2021/06/%E6%89%93%E5%90%B9%E5%B1%B1%E3%81%A8%E7%99%BD%E5%A3%81%E5%9C%9F%E8%94%B5%E3%81%AE%E7%94%BA%E4%B8%A6%E3%81%BF4-1-scaled.jpg" alt="倉吉白壁土蔵群" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">倉吉市</p><h4 class="spot-name">倉吉白壁土蔵群</h4>
+<p class="spot-desc">玉川沿いに江戸・明治期の土蔵や商家が並ぶ、国の重要伝統的建造物群保存地区です。白い漆喰壁と赤い石州瓦、黒い焼き杉板のコントラストが独特の景観を作っています。</p>
+<p class="spot-src">写真：倉吉観光MICE協会 倉吉観光情報公式サイトのOGP画像（ファイル名「打吹山と白壁土蔵の町並み」）</p>
+<a class="spot-link" href="https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://misasaonsen.jp/" target="_blank" rel="noopener"><img src="https://misasaonsen.jp/wp-content/uploads/2020/04/kawaraburo2021-scaled.jpg" alt="三朝温泉" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">三朝町</p><h4 class="spot-name">三朝温泉</h4>
+<p class="spot-desc">三朝川の清流沿いに温泉街が広がる、歴史ある温泉地です。ラドンを含むラジウム泉で世界的にも知られ、河原の露天風呂や足湯など、湯めぐりと温泉街散策を合わせて楽しめます。</p>
+<p class="spot-src">写真：三朝温泉観光協会公式サイト 三朝温泉街ページ（河原風呂の写真）</p>
+<a class="spot-link" href="https://misasaonsen.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.mitokusan.jp/" target="_blank" rel="noopener"><img src="https://www.mitokusan.jp/img/header_bg.jpg" alt="三徳山三佛寺 投入堂" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">三朝町</p><h4 class="spot-name">三徳山三佛寺 投入堂</h4>
+<p class="spot-desc">断崖絶壁のくぼみに木の柱で支えられて建つ、国宝の投入堂で知られる山寺です。役行者が法力で投げ入れたという伝説が残り、険しい山道を登って参拝する修験道の霊場です。</p>
+<p class="spot-src">写真：三徳山三佛寺公式サイトのヘッダー背景写真（投入堂、目視確認済み）</p>
+<a class="spot-link" href="https://www.mitokusan.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.yurihama-kankou.jp/%e3%81%8a%e3%81%99%e3%81%99%e3%82%81%e8%a6%b3%e5%85%89%e6%83%85%e5%a0%b1" target="_blank" rel="noopener"><img src="https://u.jimcdn.com/cms/o/sefb624c7a8fc2972/userlayout/img/panel1.jpg?t=1439950465" alt="東郷湖" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">湯梨浜町</p><h4 class="spot-name">東郷湖</h4>
+<p class="spot-desc">周囲約12kmの汽水湖で、山陰八景の一つに数えられる景勝地です。湖底から温泉が湧き、西岸のはわい温泉・南岸の東郷温泉と、湖畔に二つの温泉地があります。大粒のシジミも名産です。</p>
+<p class="spot-src">写真：湯梨浜町観光協会公式サイト おすすめ観光情報ページ（東郷湖の写真）</p>
+<a class="spot-link" href="https://www.yurihama-kankou.jp/%e3%81%8a%e3%81%99%e3%81%99%e3%82%81%e8%a6%b3%e5%85%89%e6%83%85%e5%a0%b1" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://gamf.jp/1723.html" target="_blank" rel="noopener"><img src="https://gamf.jp/files/w016_2019120611003328207.JPG" alt="青山剛昌ふるさと館・コナン通り" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">北栄町</p><h4 class="spot-name">青山剛昌ふるさと館・コナン通り</h4>
+<p class="spot-desc">「名探偵コナン」の作者・青山剛昌の出身地にある記念館です。JR由良駅（コナン駅）から館へ続くコナン通りにはキャラクターの像やモニュメントが並び、歩きながら作品の世界を楽しめます。</p>
+<p class="spot-src">写真：青山剛昌ふるさと館公式サイト コナン通りページ（alt「コナン大橋」）</p>
+<a class="spot-link" href="https://gamf.jp/1723.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.encho-en.com/" target="_blank" rel="noopener"><img src="https://www.encho-en.com/user/filer_public_thumbnails/filer_public/44/8a/448a30de-409d-4165-ae88-2be4561d4c8f/main01.jpg__1100x978_q85_subsampling-2.jpg" alt="中国庭園 燕趙園" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">湯梨浜町</p><h4 class="spot-name">中国庭園 燕趙園</h4>
+<p class="spot-desc">東郷湖の南岸にあり、鳥取県と中国・河北省の友好のシンボルとして造られた日本最大級の中国庭園です。皇帝の庭園「皇家園林」の様式で、設計から資材の加工まで中国で行われた本格的な造りです。</p>
+<p class="spot-src">写真：中国庭園 燕趙園公式サイトのメインビジュアル</p>
+<a class="spot-link" href="https://www.encho-en.com/" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>牛骨ラーメン</b><span>鳥取県中部を中心に親しまれる、牛骨でだしを取ったラーメン。あっさりしながら牛の甘い香りとコクがあるのが特徴です。</span></li><li><b>餅しゃぶ</b><span>倉吉の餅屋が考案した名物で、色とりどりの薄切り餅を熱いだしにくぐらせて食べます。</span></li><li><b>二十世紀梨</b><span>鳥取を代表する青梨で、みずみずしく酸味と甘さのバランスが良いのが特徴。倉吉には梨の記念館もあります。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>倉吉駅</span><span>三朝温泉へバス</span><span>東郷湖・はわい温泉</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article><article class="region" id="region-tottori" style="--rc:#2f9e8f">
+<div class="region-band"><h3>鳥取</h3><span>鳥取東部</span></div>
+<p class="region-text">鳥取県の県庁所在地。鳥取砂丘と砂の美術館、浦富海岸、賀露港の海鮮など、東部の中心としてにぎわう地域です。智頭宿や若桜鉄道など山あいの見どころもあります。</p>
+<h4 class="sub-head">見どころ</h4>
+<div class="spot-grid"><article class="spot-card">
+<a class="spot-photo" href="https://www.tottori-guide.jp/tourism/tour/view/6" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/22606.jpg?1361341605" alt="鳥取砂丘" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">鳥取市</p><h4 class="spot-name">鳥取砂丘</h4>
+<p class="spot-desc">日本海に面して東西に広がる日本最大級の海岸砂丘。風が砂に描く風紋や、大きな砂の斜面「馬の背」など、歩くほどに姿を変える砂の景色が楽しめます。中心部の一部は国の天然記念物に指定されています。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「鳥取砂丘」ページ掲載写真（alt: 鳥取砂丘）</p>
+<a class="spot-link" href="https://www.tottori-guide.jp/tourism/tour/view/6" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="http://www.sand-museum.jp/" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/70005.JPG" alt="鳥取砂丘 砂の美術館" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">鳥取市</p><h4 class="spot-name">鳥取砂丘 砂の美術館</h4>
+<p class="spot-desc">砂と水だけで作る彫刻「砂像」を展示する、鳥取砂丘のそばの美術館。「砂で世界旅行」をテーマに会期ごとに展示が入れ替わり、その時期にしか見られない作品に出会えます。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「鳥取砂丘 砂の美術館」ページ掲載写真（alt: 砂の美術館2019）</p>
+<a class="spot-link" href="http://www.sand-museum.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.iwami.gr.jp/2447.htm" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/22607.jpg" alt="浦富海岸" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">岩美町</p><h4 class="spot-name">浦富海岸</h4>
+<p class="spot-desc">岩美町の海岸部に広がる、山陰海岸ジオパークの景勝地。日本海の波に削られた洞門や奇岩、大小の島々と透明度の高い海が続き、「西の松島」とも呼ばれます。遊歩道や遊覧船から眺めるのもおすすめです。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「浦富海岸・浦富海水浴場」ページ掲載写真（alt: 浦富海岸）</p>
+<a class="spot-link" href="https://www.iwami.gr.jp/2447.htm" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.tottori-guide.jp/tourism/tour/view/485" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/tourism/files/000184.jpg?1303893508" alt="鳥取城跡・久松公園" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">鳥取市</p><h4 class="spot-name">鳥取城跡・久松公園</h4>
+<p class="spot-desc">久松山のふもとに残る鳥取城の石垣や天守台と、それを囲むように整備された公園。戦国時代から江戸時代の城の姿をたどりながら、春は桜、秋は紅葉と市街地の眺めを楽しめます。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「鳥取城跡・久松公園」ページ掲載写真（alt: 鳥取城跡）</p>
+<a class="spot-link" href="https://www.tottori-guide.jp/tourism/tour/view/485" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="http://karoichi.jp/" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/32401.JPG" alt="賀露港・鳥取港海鮮市場かろいち" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">鳥取市</p><h4 class="spot-name">賀露港・鳥取港海鮮市場かろいち</h4>
+<p class="spot-desc">賀露港で水揚げされた魚介が集まる海鮮市場で、鮮魚店や食事処、農産物の直売所が並びます。隣にはカニを中心に海の生き物を展示する「とっとり賀露かにっこ館」もあり、港町らしい食と学びを一度に楽しめます。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「鳥取港海鮮市場かろいち」ページ掲載写真（alt: 鳥取港海鮮市場かろいち）</p>
+<a class="spot-link" href="http://karoichi.jp/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://www.city.tottori.lg.jp/page/5385.html" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/24337.JPG" alt="白兎海岸・白兎神社" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">鳥取市</p><h4 class="spot-name">白兎海岸・白兎神社</h4>
+<p class="spot-desc">神話「因幡の白うさぎ」の舞台とされる、白砂の浜が弓なりに続く海岸。近くには白うさぎを祀る白兎神社があり、縁結びの地として知られています。日本海を望む景色と神話の物語を合わせて巡れます。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「白兎海岸」ページ掲載写真（alt: 白兎海岸）</p>
+<a class="spot-link" href="https://www.city.tottori.lg.jp/page/5385.html" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://chizukankou-kurashiya.jp/highlight/places/chizusyuku/" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/tourism/files/000080.jpg?1303798905" alt="智頭宿" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">智頭町</p><h4 class="spot-name">智頭宿</h4>
+<p class="spot-desc">江戸時代に鳥取藩の参勤交代の最初の止宿として栄えた宿場町。街道沿いには町屋や道標が残り、国指定重要文化財の石谷家住宅など見どころも点在します。民家の軒先に飾られた杉玉が、杉のまちならではの風情を添えます。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「智頭宿」ページ掲載写真（alt: 智頭宿）</p>
+<a class="spot-link" href="https://chizukankou-kurashiya.jp/highlight/places/chizusyuku/" target="_blank" rel="noopener">公式ページを見る →</a></div></article><article class="spot-card">
+<a class="spot-photo" href="https://wakatetsu.co.jp/station" target="_blank" rel="noopener"><img src="https://www.tottori-guide.jp/files/1848.jpg" alt="若桜鉄道 若桜駅" loading="lazy"></a>
+<div class="spot-body"><p class="spot-city">若桜町</p><h4 class="spot-name">若桜鉄道 若桜駅</h4>
+<p class="spot-desc">郡家と若桜を結ぶ若桜鉄道の終着駅で、昭和初期の木造駅舎が残ります。構内には蒸気機関車や手動式転車台、給水塔などの鉄道施設が保存され、沿線の歴史的施設は国の登録有形文化財に一括登録されています。</p>
+<p class="spot-src">写真：とっとり旅鳥取県観光旅行情報サイト「若桜鉄道若桜駅」ページ掲載写真（alt: 若桜鉄道）</p>
+<a class="spot-link" href="https://wakatetsu.co.jp/station" target="_blank" rel="noopener">公式ページを見る →</a></div></article></div>
+<h4 class="sub-head">名物・特産</h4>
+<ul class="gourmet"><li><b>松葉がに</b><span>冬の鳥取を代表する味覚。賀露港など日本海側の港で水揚げされ、茹で・焼き・鍋などで味わえます。</span></li><li><b>二十世紀梨</b><span>鳥取県を代表する青梨で、みずみずしく上品な甘さが特徴。砂丘周辺の観光農園では梨狩りも楽しめます。</span></li><li><b>とうふちくわ</b><span>魚のすり身に豆腐を混ぜて蒸し・焼きした、鳥取県東部ならではの加工食品。あっさりした味わいでお土産にも向きます。</span></li></ul>
+<p class="access"><b>行き方の入口</b><span>鳥取駅</span><span>鳥取砂丘コナン空港</span><span>砂丘へバス</span></p>
+<nav class="region-links">
+<a href="index.html#list">この地域のイベントを探す</a>
+<a href="onsen.html">温泉まとめ</a>
+<a href="iimono.html">山陰のいいもの</a>
+</nav></article>
+<p class="footer-note">写真は各施設・観光協会・自治体の公式ページに掲載されているものを使用し、出典を各カードに記しています。紹介文は当サイトで作成した概要です。営業時間・料金・運行状況などは変わることがあるため、お出かけ前に公式ページでご確認ください。</p>
+<a class="footer-back" href="index.html">← トップに戻る</a>
 </main>
 </body>
 </html>
