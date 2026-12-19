@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山陰の観光ガイド｜山陰イベントカレンダー</title>
+<meta name="description" content="石見・出雲・松江・隠岐・米子・倉吉・鳥取。島根県と鳥取県の7つの地域の名所・温泉・まち歩きを紹介する山陰の観光ガイドです。">
+<link rel="canonical" href="https://sanin-event.com/guide.html">
+<meta property="og:title" content="山陰の観光ガイド｜山陰イベントカレンダー">
+<meta property="og:description" content="石見・出雲・松江・隠岐・米子・倉吉・鳥取。島根県と鳥取県の7つの地域の名所・温泉・まち歩きを紹介します。">
+<meta property="og:url" content="https://sanin-event.com/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sanin-ink:#493126;--sanin-coral:#e85d4f;--sanin-coral-dark:#c74336;--sanin-orange:#f39c12;--sanin-pink:#f28bb4;--sanin-sky:#55aee0;--sanin-sky-dark:#17658f;--sanin-green:#79b94a;--sanin-green-dark:#477a2b;--sanin-yellow:#f6c945;--sanin-cream:#fff8ec;--sanin-peach:#f3d2bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fffdf8;color:var(--sanin-ink);font-size:14.5px;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+.guide-header{background:linear-gradient(180deg,#d8f0e4,#eefaf1);border-bottom:1px solid #cdeeda;position:sticky;top:0;z-index:50}
+.guide-header-inner{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.guide-back{font-size:20px;font-weight:900;color:var(--sanin-ink);text-decoration:none;line-height:1;padding:4px 2px}
+.guide-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;color:var(--sanin-ink)}
+.guide-header-spacer{width:24px}
+.breadcrumb{font-size:13px;color:#8a6a58;margin:16px 2px 14px}
+.breadcrumb a{color:var(--sanin-sky-dark);font-weight:700}
+.map-card{background:#e8f6fd;border:1.5px solid #c9e6f5;border-radius:24px;padding:10px 10px 12px}
+.map-stage{position:relative;border-radius:18px;overflow:hidden}
+.map-stage svg{display:block;width:100%;height:auto}
+.map-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #2f6f6a;border-radius:12px;padding:4px 6px 4px 12px;text-decoration:none;color:var(--sanin-ink);box-shadow:0 2px 6px rgba(73,49,38,.14);white-space:nowrap}
+.map-label b{font-family:'Zen Maru Gothic',sans-serif;font-size:15px;font-weight:900;line-height:1.25;display:block}
+.map-label small{display:block;font-size:9.5px;font-weight:700;color:#8a6a58;line-height:1.2}
+.map-label .chev{width:20px;height:20px;border-radius:50%;background:#2f6f6a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:0 0 auto}
+.map-label:active{transform:translate(-50%,-50%) scale(.96)}
+.map-note{font-size:11.5px;color:#765849;margin-top:10px;padding:0 4px}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.find-btn{display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;border:1.5px solid #f3d2bd;border-radius:16px;padding:15px 14px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;color:var(--sanin-sky-dark);text-decoration:none;box-shadow:0 2px 0 rgba(232,93,79,.10)}
+.find-btn .ico{font-size:17px;line-height:1}
+.find-btn.soon{color:#b09a8a;background:#fffaf2}
+.find-btn .soon-tag{margin-left:auto;font-size:10px;font-weight:900;color:#b45309;background:#fff0d6;border-radius:999px;padding:2px 8px}
+.section-head{margin:34px 2px 14px}
+.section-en{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--sanin-coral-dark)}
+.section-ja{font-family:'Zen Maru Gothic',sans-serif;font-size:23px;font-weight:900;line-height:1.35}
+.section-lead{font-size:13.5px;color:#765849;margin-top:4px}
+.region-card{background:#fff;border:1.5px solid #f3d2bd;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 3px 0 rgba(232,93,79,.10);scroll-margin-top:76px}
+.region-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.region-name{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:900}
+.region-area{font-size:11.5px;font-weight:900;color:#fff;border-radius:999px;padding:3px 10px}
+.region-text{margin-top:8px;font-size:14px;line-height:1.8;color:#5d4638}
+.region-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.region-tags span{font-size:12px;font-weight:700;color:#765849;background:var(--sanin-cream);border:1px solid #f3d2bd;border-radius:999px;padding:4px 11px}
+.region-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:900;color:var(--sanin-sky-dark);text-decoration:none}
+.footer-note{font-size:11.5px;color:#8a6a58;margin-top:26px;line-height:1.8}
+.footer-back{display:inline-block;margin-top:18px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;color:var(--sanin-coral-dark);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="guide-header">
+  <div class="guide-header-inner">
+    <a class="guide-back" href="index.html" aria-label="トップに戻る">←</a>
+    <p class="guide-header-title">◎ 山陰の観光ガイド</p>
+    <span class="guide-header-spacer" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">ホーム</a> ／ 山陰の観光ガイド</p>
+
+  <!-- 地図風エリア選択（自作の簡略地図） -->
+  <section class="map-card" aria-label="地域を選ぶ">
+    <div class="map-stage">
+      <svg viewBox="0 0 360 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="山陰の簡略地図">
+        <rect width="360" height="238" fill="#cdeefb"/>
+        <text x="26" y="66" font-size="13" font-weight="700" fill="#5b8aa6" letter-spacing="4">日本海</text>
+        <!-- 隠岐 -->
+        <path d="M150 26 q14-10 26-2 q10 7 2 16 q-9 10-24 6 q-14-4-4-20Z" fill="#fdf3d8" stroke="#d9c48f" stroke-width="1.5"/>
+        <!-- 本州（山陰） -->
+        <path d="M8 238 L8 196 Q20 168 52 160 Q86 152 104 138 Q128 120 158 116 Q196 112 224 102 Q258 90 292 92 Q330 94 360 104 L360 238 Z" fill="#fdf3d8" stroke="#d9c48f" stroke-width="1.5"/>
+        <path d="M8 238 L8 214 Q90 196 170 198 Q270 200 360 214 L360 238 Z" fill="#f3e5bd"/>
+        <text x="118" y="196" font-size="12" font-weight="700" fill="#a08a5a">島根県</text>
+        <text x="268" y="150" font-size="12" font-weight="700" fill="#a08a5a">鳥取県</text>
+        <text x="96" y="226" font-size="10" fill="#b3a07c">山口県</text>
+        <text x="212" y="226" font-size="10" fill="#b3a07c">広島県・岡山県</text>
+        <!-- 地点ドット -->
+        <g fill="#2f6f6a">
+          <circle cx="58" cy="162" r="3.5"/><circle cx="128" cy="130" r="3.5"/>
+          <circle cx="176" cy="118" r="3.5"/><circle cx="186" cy="40" r="3.5"/>
+          <circle cx="214" cy="112" r="3.5"/><circle cx="262" cy="100" r="3.5"/>
+          <circle cx="318" cy="102" r="3.5"/>
+        </g>
+        <text x="306" y="24" font-size="9" fill="#5b8aa6">50km</text>
+        <path d="M292 30 h52" stroke="#5b8aa6" stroke-width="1.5"/>
+      </svg>
+      <a class="map-label" href="#region-oki" style="left:38%;top:16%"><span><b>隠岐</b><small>隠岐</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-iwami" style="left:17%;top:60%"><span><b>石見</b><small>島根西部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-izumo" style="left:29%;top:45%"><span><b>出雲</b><small>島根中部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-matsue" style="left:53%;top:35%"><span><b>松江</b><small>島根東部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-yonago" style="left:60%;top:60%"><span><b>米子</b><small>鳥取西部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-kurayoshi" style="left:76%;top:36%"><span><b>倉吉</b><small>鳥取中部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-tottori" style="left:87%;top:58%"><span><b>鳥取</b><small>鳥取東部</small></span><span class="chev">›</span></a>
+    </div>
+    <p class="map-note">地域名をタップすると、その地域の紹介へ移動します。地図は簡略図です。</p>
+  </section>
+
+  <!-- 探し方ボタン -->
+  <nav class="find-grid" aria-label="探し方">
+    <a class="find-btn" href="#regions"><span class="ico">◎</span>地域から探す</a>
+    <a class="find-btn" href="index.html"><span class="ico">▦</span>街の名前から探す</a>
+    <a class="find-btn" href="index.html#iimonoSection"><span class="ico">✿</span>食事・お土産</a>
+    <span class="find-btn soon" aria-disabled="true"><span class="ico">⇢</span>行き方から探す<span class="soon-tag">準備中</span></span>
+  </nav>
+
+  <div class="section-head" id="regions">
+    <span class="section-en">REGIONS</span>
+    <h2 class="section-ja">7つの地域</h2>
+    <p class="section-lead">島根県と鳥取県を、7つの地域に分けて紹介します。</p>
+  </div>
+
+  <article class="region-card" id="region-iwami">
+    <div class="region-head"><h3 class="region-name">石見</h3><span class="region-area" style="background:#79b94a">島根西部</span></div>
+    <p class="region-text">島根県の西側。世界遺産の石見銀山、城下町の津和野、港町の浜田など、歴史と海の幸がそろう地域です。石見神楽も各地で受け継がれています。</p>
+    <div class="region-tags"><span>石見銀山</span><span>津和野</span><span>浜田</span><span>益田</span><span>石見神楽</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-izumo">
+    <div class="region-head"><h3 class="region-name">出雲</h3><span class="region-area" style="background:#f28bb4">島根中部</span></div>
+    <p class="region-text">出雲大社を中心とした神話の里。宍道湖の西側に広がり、出雲そばやぜんざいなど、食の名物も多い地域です。</p>
+    <div class="region-tags"><span>出雲大社</span><span>宍道湖</span><span>出雲そば</span><span>日御碕</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-matsue">
+    <div class="region-head"><h3 class="region-name">松江</h3><span class="region-area" style="background:#55aee0">島根東部</span></div>
+    <p class="region-text">島根県の県庁所在地。松江城と城下町のまち並み、宍道湖に沈む夕日、茶の湯の文化が楽しめます。玉造温泉もこの地域です。</p>
+    <div class="region-tags"><span>松江城</span><span>宍道湖の夕日</span><span>玉造温泉</span><span>堀川めぐり</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-oki">
+    <div class="region-head"><h3 class="region-name">隠岐</h3><span class="region-area" style="background:#f39c12">隠岐</span></div>
+    <p class="region-text">日本海に浮かぶ離島。島前と島後に分かれ、断崖や海食洞などの景色と、島ならではの暮らしが残っています。船や飛行機で渡ります。</p>
+    <div class="region-tags"><span>島前</span><span>島後</span><span>ジオパーク</span><span>海の幸</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-yonago">
+    <div class="region-head"><h3 class="region-name">米子</h3><span class="region-area" style="background:#e85d4f">鳥取西部</span></div>
+    <p class="region-text">鳥取県の西側で、大山への玄関口。皆生温泉や境港の魚市場など、海と山の両方を楽しめる地域です。</p>
+    <div class="region-tags"><span>大山</span><span>皆生温泉</span><span>境港</span><span>水木しげるロード</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-kurayoshi">
+    <div class="region-head"><h3 class="region-name">倉吉</h3><span class="region-area" style="background:#a06bc4">鳥取中部</span></div>
+    <p class="region-text">鳥取県の真ん中。白壁土蔵群のまち並みや三朝温泉があり、二十世紀梨の産地としても知られています。</p>
+    <div class="region-tags"><span>白壁土蔵群</span><span>三朝温泉</span><span>二十世紀梨</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <article class="region-card" id="region-tottori">
+    <div class="region-head"><h3 class="region-name">鳥取</h3><span class="region-area" style="background:#2f9e8f">鳥取東部</span></div>
+    <p class="region-text">鳥取県の県庁所在地。鳥取砂丘をはじめ、賀露港の海鮮や温泉など、東部の中心としてにぎわう地域です。</p>
+    <div class="region-tags"><span>鳥取砂丘</span><span>賀露港</span><span>鳥取城跡</span><span>温泉</span></div>
+    <a class="region-link" href="index.html">イベントカレンダーで見る →</a>
+  </article>
+
+  <p class="footer-note">紹介文は概要です。営業時間や料金などは変わることがあるため、お出かけ前に公式ページでご確認ください。</p>
+  <a class="footer-back" href="index.html">← トップに戻る</a>
+</main>
+</body>
+</html>
