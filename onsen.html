@@ -38,6 +38,10 @@ button{font-family:inherit;cursor:pointer}
 .chip{padding:7px 14px;border-radius:24px;font-size:14px;font-weight:500;white-space:nowrap;border:2px solid var(--border);background:var(--surface);color:var(--fg-2)}
 .chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
 .count-line{padding:2px var(--side) 8px;font-size:13.5px;color:var(--fg-3)}
+.filter-note{padding:0 var(--side) 8px;font-size:12.5px;color:var(--fg-3);line-height:1.55}
+#weekday-filters{display:grid;grid-template-columns:repeat(4,1fr);width:auto;gap:6px}
+#weekday-filters .chip[data-w]{padding:6px 2px;font-size:13.5px;text-align:center}
+.weekday-badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;background:#fef3c7;color:#92400e}
 .card{padding:0 var(--side);margin-bottom:16px}
 .card-inner{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 2px 8px rgba(73,49,38,.06)}
 .card-photo{width:100%;height:150px;position:relative;overflow:hidden;background:#f7e8da}
@@ -111,8 +115,9 @@ button{font-family:inherit;cursor:pointer}
 <div class="content">
 <div class="filter-wrap"><div class="filter-bar" id="region-filters"><button class="chip active" data-r="all">すべて</button><button class="chip" data-r="石見">石見（34）</button><button class="chip" data-r="出雲">出雲（30）</button><button class="chip" data-r="松江">松江（12）</button><button class="chip" data-r="隠岐">隠岐（2）</button><button class="chip" data-r="鳥取西部">鳥取西部（11）</button><button class="chip" data-r="鳥取中部">鳥取中部（11）</button><button class="chip" data-r="鳥取東部">鳥取東部（18）</button><button class="chip" data-r="山口・広島">山口・広島（10）</button></div></div>
 <div class="filter-wrap"><div class="filter-bar" id="tattoo-filters"><button class="chip active" data-t="all">タトゥーすべて</button><button class="chip" data-t="ok">タトゥーOK（2）</button><button class="chip" data-t="cond">条件付きOK（12）</button><button class="chip" data-t="ng">タトゥー不可（23）</button><button class="chip" data-t="unknown">情報なし（91）</button></div></div>
-<div class="filter-wrap"><div class="filter-bar" id="sauna-filters"><button class="chip active" data-s="all">サウナすべて</button><button class="chip" data-s="yes">サウナあり（60）</button></div></div>
-<div class="filter-wrap"><div class="filter-bar" id="open-filters"><button class="chip" id="open-now-btn" aria-pressed="false">今開いてる（今日）</button></div></div>
+<div class="filter-wrap"><div class="filter-bar" id="sauna-filters"><button class="chip active" data-s="all">サウナすべて</button><button class="chip" data-s="yes">サウナあり（60）</button><button class="chip" id="open-now-btn" aria-pressed="false">今開いてる（今日）</button></div></div>
+<div class="filter-wrap"><div class="filter-bar" id="weekday-filters" role="group" aria-label="曜日で探す"><button class="chip active" data-w="all">曜日すべて</button><button class="chip" data-w="1">月</button><button class="chip" data-w="2">火</button><button class="chip" data-w="3">水</button><button class="chip" data-w="4">木</button><button class="chip" data-w="5">金</button><button class="chip" data-w="6">土</button><button class="chip" data-w="0">日</button></div></div>
+<p class="filter-note" id="weekday-note" hidden>※第○曜日定休・祝日の振替などは、営業する週もあるため含めています（「休みの週もあり」バッジ付き）。営業情報未確認の施設は表示されません。行く前に詳細の定休日をご確認ください。</p>
 <p class="count-line" id="count-line"></p>
 <div id="cards">
 <article class="card" data-region="石見" data-tattoo="ng" data-sauna="yes">
@@ -1653,7 +1658,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="link-btns"><a class="link-btn" href="https://yamaguchi-city.jp/details/ca_yunoki.html" target="_blank" rel="noopener">公式サイト</a></div>
 </div></div></article>
 </div>
-<p class="note">営業時間・料金・タトゥー可否・サウナの有無は変更になる場合があります。<br>タトゥーは公式明記を優先し、公式に記載がない施設は「情報なし」としています。<br>「今開いてる（今日）」は定休日と営業時間からの目安です。年末年始・臨時休業・祝日の振替は公式でご確認ください。<br>お出かけ前に各施設の公式情報でご確認ください。</p>
+<p class="note">営業時間・料金・タトゥー可否・サウナの有無は変更になる場合があります。<br>タトゥーは公式明記を優先し、公式に記載がない施設は「情報なし」としています。<br>「今開いてる（今日）」「曜日で探す」は定休日と営業時間からの目安です。第○曜日定休・祝日の振替などは営業する週もあるため曜日絞り込みに含めています。年末年始・臨時休業・祝日の振替は公式でご確認ください。<br>お出かけ前に各施設の公式情報でご確認ください。</p>
 </div>
 <script>
 (function(){
@@ -1663,14 +1668,14 @@ button{font-family:inherit;cursor:pointer}
  function apply(){
   var n=0;
   cards.forEach(function(c){
-   var show=(region==='all'||c.dataset.region===region)&&(tattoo==='all'||c.dataset.tattoo===tattoo)&&(sauna==='all'||c.dataset.sauna===sauna)&&!c.dataset.openHidden;
+   var show=(region==='all'||c.dataset.region===region)&&(tattoo==='all'||c.dataset.tattoo===tattoo)&&(sauna==='all'||c.dataset.sauna===sauna)&&!c.dataset.openHidden&&!c.dataset.weekdayHidden;
    c.style.display=show?'':'none'; if(show)n++;
   });
   line.textContent=n+'か所を表示中（カードをタップで詳細）';
  }
  function wire(id,attr,set){
   document.getElementById(id).addEventListener('click',function(e){
-   var b=e.target.closest('.chip'); if(!b)return;
+   var b=e.target.closest('.chip'); if(!b||b.dataset[attr]===undefined)return;
    this.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
    b.classList.add('active'); set(b.dataset[attr]); apply();
   });
@@ -1888,10 +1893,62 @@ button{font-family:inherit;cursor:pointer}
   if(mins<firstOpen)return{label:'営業時間前',cls:'closed',open:false};
   return{label:'営業時間外',cls:'closed',open:false};
  }
+
+ // 曜日絞り込み用: その曜日に「営業する週があるか」
+ // 戻り値 {open:[日..土], sometimes:[休みの週もある曜日]} / null=営業情報未確認
+ function weekdayInfo(name,hours,closed,isUnknown){
+  if(isUnknown)return null;
+  var open=[true,true,true,true,true,true,true], sometimes=[];
+  function markSometimes(d){if(sometimes.indexOf(d)<0)sometimes.push(d);}
+  if(name==='湖屋'){ // 土・日・祝のみ
+   return{open:[true,false,false,false,false,false,true],sometimes:[]};
+  }
+  if(name==='斐乃上温泉 斐乃上荘'){ // 12月は火・水、1・2月は月〜木が定休
+   open[2]=false;open[3]=false;markSometimes(1);markSometimes(4);
+   return{open:open,sometimes:sometimes};
+  }
+  var c=closed;
+  // 第○曜日・最終曜日は「休みの週もある」として含める
+  var nthRe=/(?:毎月|毎年\d{1,2}月)?第([\d・]+)([日月火水木金土])曜日?/g,m;
+  while((m=nthRe.exec(c)))markSometimes(DOW[m[2]]);
+  var lastRe=/最終([日月火水木金土])曜日?/g;
+  while((m=lastRe.exec(c)))markSometimes(DOW[m[1]]);
+  // 毎週定休の曜日だけを抽出するため、第○・最終の節を取り除く
+  var c2=c.replace(/(?:毎月|毎年\d{1,2}月)?第[\d・]+[日月火水木金土]曜日?/g,'')
+          .replace(/最終[日月火水木金土]曜日?/g,'');
+  if(!/[日月火水木金土]曜/.test(c2)){
+   // 年中無休・不定休・日付指定定休・元日などは全曜日含める
+   return{open:open,sometimes:sometimes};
+  }
+  if(/^(不定休|本館は不定休|設備点検等で不定休)/.test(c2)&&!/毎週/.test(c2)){
+   // 「不定休。土曜・連休等は不可の場合あり」等は定休曜日ではない
+   if(/土曜/.test(c2))markSometimes(6);
+   return{open:open,sometimes:sometimes};
+  }
+  var base=null;
+  var rangeM=c2.match(/([日月火水木金土])〜([日月火水木金土])曜日/);
+  if(rangeM){base=[];var st=DOW[rangeM[1]],en=DOW[rangeM[2]];
+   for(var i=st;;i=(i+1)%7){base.push(i);if(i===en)break;}}
+  else{
+   var listM=c2.match(/([日月火水木金土](?:[・、][日月火水木金土])+)曜/);
+   if(listM)base=listM[1].split(/[・、]/).map(function(x){return DOW[x];});
+   else{var singleM=c2.match(/([日月火水木金土])曜/);if(singleM)base=[DOW[singleM[1]]];}
+  }
+  if(!base)return{open:open,sometimes:sometimes};
+  // 祝日は営業／振替／除外期間がある施設は、定休曜日でも営業する週があるため含める
+  if(/祝/.test(c)||/を除く/.test(c)){
+   base.forEach(function(d){markSometimes(d);});
+   if(/翌/.test(c))base.forEach(function(d){markSometimes((d+1)%7);});
+   return{open:open,sometimes:sometimes};
+  }
+  base.forEach(function(d){open[d]=false;});
+  return{open:open,sometimes:sometimes};
+ }
  var now=nowJST();
  var openOnly=false;
  var cards=[].slice.call(document.querySelectorAll('.card'));
  var unknownCount=0,openCount=0;
+ var weekdayCounts=[0,0,0,0,0,0,0];
  cards.forEach(function(card){
   var name=card.querySelector('.onsen-name').textContent.trim();
   var ivs=card.querySelectorAll('.info-grid .iv');
@@ -1906,6 +1963,16 @@ button{font-family:inherit;cursor:pointer}
   badge.textContent=st.label;
   var row=card.querySelector('.badge-row');
   if(row)row.insertBefore(badge,row.firstChild);
+  var wi=weekdayInfo(name,hours,closed,st.cls==='unknown');
+  card.dataset.weekdayOpen=wi?wi.open.map(function(x){return x?'1':'0';}).join(''):'';
+  card.dataset.weekdaySometimes=wi?wi.sometimes.join(','):'';
+  if(wi)wi.open.forEach(function(x,d){if(x)weekdayCounts[d]++;});
+  var wbadge=document.createElement('span');
+  wbadge.className='weekday-badge';
+  wbadge.textContent='休みの週もあり';
+  wbadge.style.display='none';
+  if(row)row.appendChild(wbadge);
+  card.__weekdayBadge=wbadge;
  });
  var btn=document.getElementById('open-now-btn');
  if(btn){
@@ -1925,6 +1992,39 @@ button{font-family:inherit;cursor:pointer}
   if(window.__onsenApply)window.__onsenApply();
   else cards.forEach(function(card){card.style.display=card.dataset.openHidden?'none':'';});
  }
+ var weekday='all';
+ var weekdayBar=document.getElementById('weekday-filters');
+ var weekdayNote=document.getElementById('weekday-note');
+ if(weekdayBar){
+  var labels={'1':'月','2':'火','3':'水','4':'木','5':'金','6':'土','0':'日'};
+  weekdayBar.querySelectorAll('.chip[data-w]').forEach(function(b){
+   if(b.dataset.w==='all')b.textContent='曜日すべて';
+   else b.textContent=labels[b.dataset.w]+'（'+weekdayCounts[+b.dataset.w]+'）';
+  });
+  weekdayBar.addEventListener('click',function(e){
+   var b=e.target.closest('.chip[data-w]'); if(!b)return;
+   weekdayBar.querySelectorAll('.chip[data-w]').forEach(function(x){x.classList.remove('active');});
+   b.classList.add('active');
+   weekday=b.dataset.w;
+   applyWeekday();
+  });
+ }
+ function applyWeekday(){
+  cards.forEach(function(card){
+   var show=true;
+   if(weekday!=='all'){
+    show=!!card.dataset.weekdayOpen&&card.dataset.weekdayOpen.charAt(+weekday)==='1';
+   }
+   if(show)delete card.dataset.weekdayHidden;else card.dataset.weekdayHidden='1';
+   if(card.__weekdayBadge){
+    var sometimes=weekday!=='all'&&card.dataset.weekdaySometimes.split(',').indexOf(weekday)>=0;
+    card.__weekdayBadge.style.display=sometimes?'':'none';
+   }
+  });
+  if(weekdayNote)weekdayNote.hidden=(weekday==='all');
+  if(window.__onsenApply)window.__onsenApply();
+ }
+ window.__onsenWeekdayCounts=weekdayCounts;
  window.__onsenOpenOnly=function(){return openOnly;};
  window.__onsenUnknownCount=unknownCount;
 })();
