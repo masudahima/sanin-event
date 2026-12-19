@@ -449,6 +449,23 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .map-btn{background:var(--sanin-sky-dark)}
 .zoom-hint{background:rgba(73,49,38,.78)}
 .detail-fold .fold-mark{background:#fff0c9;border-color:#f2c66d;color:#b45309}
+
+/* ===== トップ: もうすぐのイベント横流れ ===== */
+.upcoming-section{padding:2px 0 30px}
+.upcoming-heading{display:flex;align-items:baseline;gap:10px;margin:0 4px 12px}
+.upcoming-en{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--sanin-coral-dark)}
+.upcoming-ja{font-family:'Zen Maru Gothic',sans-serif;font-size:20px;font-weight:900;color:var(--sanin-ink);line-height:1.35}
+.upcoming-viewport{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none;cursor:grab}
+.upcoming-viewport::-webkit-scrollbar{display:none}
+.upcoming-viewport.is-dragging{cursor:grabbing}
+.upcoming-lane{display:flex;gap:10px;width:max-content}
+.up-card{flex:0 0 auto;width:152px}
+.up-card .ph{aspect-ratio:3/3.4}
+.up-card .meta{white-space:normal;line-height:1.5}
+.up-card .up-date{display:block;font-weight:800;color:var(--sanin-coral-dark)}
+.up-card .up-time{font-variant-numeric:tabular-nums}
+.upcoming-note{font-size:11.5px;color:#8a6a58;text-align:center;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.upcoming-viewport{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -485,6 +502,16 @@ body{background:#fffdf8;color:var(--sanin-ink)}
         <div id="calGrid" class="calendar-grid"></div>
       </div>
       <p class="note">カレンダーの日付を押すと、その日のイベント一覧が表示されます。データは現在の益田・浜田・津和野・萩分です。</p>
+    </section>
+
+    <!-- もうすぐのイベント（横流れ） -->
+    <section id="upcomingSection" class="upcoming-section" aria-label="もうすぐのイベント">
+      <div class="upcoming-heading">
+        <span class="upcoming-en">UPCOMING</span>
+        <h2 class="upcoming-ja">もうすぐのイベント</h2>
+      </div>
+      <div id="upcomingViewport" class="upcoming-viewport"><div id="upcomingLane" class="upcoming-lane"></div></div>
+      <p class="upcoming-note">触ると止まります。ほかの場所を触ると、また動き出します</p>
     </section>
   </main>
 </div>
@@ -1062,7 +1089,127 @@ function closeZoom(){
  ov.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeZoom()});
 })();
 
+
+/* ===== トップ: もうすぐのイベント横流れ =====
+   益田サイトと同じ方式: 横スクロール＋ゆっくり自動送り（触ると止まる／外を触ると再開） */
+function drawUpcoming(){
+ var lane=document.getElementById('upcomingLane');
+ var ts=fmt(today);
+ var list=EV.filter(function(e){return e.e>=ts}).sort(function(a,b){
+  var ka=a.d<ts?ts:a.d, kb=b.d<ts?ts:b.d;
+  if(ka!==kb)return ka<kb?-1:1;
+  if(a.e!==b.e)return a.e<b.e?-1:1;
+  return (a.time||'99')<(b.time||'99')?-1:1;
+ }).slice(0,12);
+ if(!list.length){document.getElementById('upcomingSection').hidden=true;return}
+ function dp(ds){var a=ds.split('-');var d=new Date(+a[0],+a[1]-1,+a[2]);return (+a[1])+'/'+(+a[2])+'('+WD[d.getDay()]+')'}
+ function cardHtml(e,clone){
+  var dateTxt=e.d<ts?'開催中 〜'+dp(e.e)+'まで':dp(e.d)+(e.e!==e.d?' 〜'+dp(e.e):'');
+  return '<article class="card up-card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="'+(clone?-1:0)+'"'+(clone?' aria-hidden="true"':' aria-label="'+esc(e.t)+'の詳細"')+'>'
+   +'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
+   +'<span class="place">'+esc(e.chip)+'</span><h3>'+esc(e.t)+'</h3>'
+   +'<p class="meta"><span class="up-date">'+esc(dateTxt)+'</span><span class="up-time">'+esc(e.time||'時間未定')+'</span>'+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
+ }
+ lane.innerHTML=list.map(function(e){return cardHtml(e,false)}).join('')
+  +list.map(function(e){return cardHtml(e,true)}).join('');
+ lane.querySelectorAll('.up-card').forEach(function(c){
+  function go(){var e=EV[+c.dataset.i];var ds=e.d<ts?ts:e.d;var p=ds.split('-');mode='day';sel=new Date(+p[0],+p[1]-1,+p[2]);showDetail(+c.dataset.i)}
+  c.onclick=go;
+  c.onkeydown=function(ev){if(ev.key==='Enter')go()};
+ });
+ startUpcomingAuto();
+}
+function startUpcomingAuto(){
+ var container=document.getElementById('upcomingViewport');
+ var lane=document.getElementById('upcomingLane');
+ if(!container||!lane||container.dataset.autoStarted)return;
+ container.dataset.autoStarted='1';
+ var SPEED=40; // px/秒（益田サイトと同じ）
+ var state={raf:null,last:0,resumeAt:0,pos:null};
+ function loopWidth(){
+  var cards=lane.children;
+  if(cards.length<2)return 0;
+  var half=Math.floor(cards.length/2);
+  return cards[half].offsetLeft-cards[0].offsetLeft;
+ }
+ function wanted(){
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ }
+ function step(now){
+  state.raf=requestAnimationFrame(step);
+  var dt=Math.min(now-state.last,100);
+  state.last=now;
+  if(document.hidden)return;
+  if(document.getElementById('topScreen').hidden)return;
+  if(now<state.resumeAt)return;
+  var loop=loopWidth();
+  if(loop<=0||container.scrollWidth<=container.clientWidth+8)return;
+  if(state.pos===null||Math.abs(container.scrollLeft-state.pos)>2){
+   state.pos=container.scrollLeft;
+  }
+  state.pos+=(SPEED*dt)/1000;
+  if(state.pos>=loop)state.pos-=loop;
+  container.scrollLeft=state.pos;
+ }
+ var hold=function(){state.resumeAt=Infinity};
+ var resumeNow=function(){state.resumeAt=0};
+ var resumeSoon=function(){state.resumeAt=performance.now()+400};
+ container.addEventListener('pointerdown',hold);
+ container.addEventListener('touchstart',hold,{passive:true});
+ container.addEventListener('focusin',hold);
+ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  container.addEventListener('mouseenter',hold);
+  container.addEventListener('mouseleave',resumeSoon);
+ }
+ container.addEventListener('focusout',function(e){
+  if(!container.contains(e.relatedTarget))resumeSoon();
+ });
+ document.addEventListener('pointerdown',function(e){
+  if(!container.contains(e.target))resumeNow();
+ });
+ document.addEventListener('wheel',function(e){
+  if(!container.contains(e.target))resumeNow();
+ },{passive:true});
+ // マウスでもドラッグで動かせるように（タッチはネイティブの横スクロール）
+ var drag=null;
+ container.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='mouse')return;
+  drag={x:e.clientX,left:container.scrollLeft,moved:false};
+ });
+ container.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerType!=='mouse')return;
+  var dx=e.clientX-drag.x;
+  if(Math.abs(dx)>4){
+   drag.moved=true;
+   container.classList.add('is-dragging');
+  }
+  if(drag.moved)container.scrollLeft=drag.left-dx;
+ });
+ function endDrag(){
+  if(drag&&drag.moved){
+   container.dataset.justDragged='1';
+   setTimeout(function(){delete container.dataset.justDragged},50);
+  }
+  drag=null;
+  container.classList.remove('is-dragging');
+ }
+ container.addEventListener('pointerup',endDrag);
+ container.addEventListener('pointercancel',endDrag);
+ container.addEventListener('click',function(e){
+  if(container.dataset.justDragged){
+   e.preventDefault();
+   e.stopPropagation();
+  }
+ },true);
+ if(wanted()){
+  state.last=performance.now();
+  state.pos=container.scrollLeft;
+  state.raf=requestAnimationFrame(step);
+ }
+}
+
 drawCal();
+drawUpcoming();
 if(location.hash==='#detail'){var di=EV.findIndex(function(e){return e.img&&e.free});showDetail(di>=0?di:0)}
 else if(location.hash==='#list'){sel=new Date(today);showList()}
 </script>
