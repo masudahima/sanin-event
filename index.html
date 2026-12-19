@@ -469,6 +469,19 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .up-card .up-date{display:block;font-weight:800;color:var(--sanin-coral-dark)}
 .up-card .up-time{font-variant-numeric:tabular-nums}
 .upcoming-note{font-size:11.5px;color:#8a6a58;text-align:center;margin-top:2px}
+.up-filters{margin:0 4px 10px}
+.up-filter-row{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.up-filter-row::-webkit-scrollbar{display:none}
+.up-filter-row button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e8d5c4;background:#fff;color:#65483a;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
+.up-filter-row button .dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.up-filter-row button .cnt{font-size:11px;font-weight:700;opacity:.75}
+.up-filter-row button.on{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(73,49,38,.22)}
+.up-filter-row button.on .dot{background:#fff!important}
+.up-filter-pref button{font-size:13.5px;padding:8px 16px}
+.up-empty{flex:0 0 auto;width:280px;padding:22px 16px;background:#fff;border:1.5px dashed #e8d5c4;border-radius:16px;color:#8a6a58;font-size:13.5px;font-weight:700;text-align:center}
+.place{color:#fff}
+.place .place-region{opacity:.92}
+.place .place-sep{opacity:.65;margin:0 2px}
 @media (prefers-reduced-motion:reduce){.upcoming-viewport{scroll-behavior:auto}}
 
 /* ===== 山陰のいいもの 横流れ（益田サイトと同デザイン） ===== */
@@ -612,6 +625,7 @@ body{background:#fffdf8;color:var(--sanin-ink)}
         <span class="upcoming-en">UPCOMING</span>
         <h2 class="upcoming-ja">もうすぐのイベント</h2>
       </div>
+      <div id="upcomingFilters" class="up-filters" role="group" aria-label="もうすぐのイベントの地域絞り込み"></div>
       <div id="upcomingViewport" class="upcoming-viewport"><div id="upcomingLane" class="upcoming-lane"></div></div>
       <p class="upcoming-note">触ると止まります。ほかの場所を触ると、また動き出します</p>
     </section>
@@ -746,6 +760,28 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var sel=new Date(today), view=new Date(today.getFullYear(),today.getMonth(),1);
 var area='all', areaPref='島根', ticket=false, mode='day';
+/* 地域区分と色（絞り込みボタンとカードの場所バッジで共通） */
+var REGIONS=[
+ {id:'iwami',label:'石見',color:'#c74336',cities:['益田市','浜田市','津和野町','大田市','江津市','川本町','邑南町','美郷町','吉賀町']},
+ {id:'izumo',label:'出雲',color:'#1780b5',cities:['出雲市','雲南市','飯南町','奥出雲町']},
+ {id:'matsue',label:'松江',color:'#2456a6',cities:['松江市','安来市']},
+ {id:'oki',label:'隠岐',color:'#477a2b',cities:['隠岐の島町','海士町','西ノ島町','知夫村']},
+ {id:'tottori-west',label:'鳥取西部',color:'#e0a800',text:'#5c4300',cities:['米子市','境港市','南部町','日吉津村','大山町','伯耆町','江府町','日野町','日南町']},
+ {id:'tottori-mid',label:'鳥取中部',color:'#d97706',cities:['倉吉市','湯梨浜町','北栄町','三朝町','琴浦町']},
+ {id:'tottori-east',label:'鳥取東部',color:'#c2437b',cities:['鳥取市','智頭町','岩美町','八頭町','若桜町']}
+];
+var REGION_OTHER={id:'other',label:'その他',color:'#7a6a5f'};
+function eventRegion(e){
+ var city=String(e.chip||'').replace(/^(島根|鳥取|山口)\s*/,'');
+ for(var i=0;i<REGIONS.length;i++){if(REGIONS[i].cities.indexOf(city)>=0)return REGIONS[i]}
+ return REGION_OTHER;
+}
+function placeBadge(e){
+ var r=eventRegion(e);
+ var city=String(e.chip||'').replace(/^(島根|鳥取|山口)\s*/,'');
+ var txt=(r.id==='other'||city===r.label)?esc(e.chip):'<span class="place-region">'+esc(r.label)+'</span><span class="place-sep">・</span>'+esc(city);
+ return '<span class="place" style="background:'+r.color+';color:'+(r.text||'#fff')+'">'+txt+'</span>';
+}
 function weekendDates(){var sat=new Date(today);sat.setDate(sat.getDate()-((today.getDay()+1)%7));var sun=new Date(sat);sun.setDate(sun.getDate()+1);return[sat,sun]}
 function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e}).length}
 /* 祝日の赤表示（本番と同じ判定） */
@@ -829,7 +865,7 @@ function drawList(){
  document.getElementById('dayCount').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.map(function(e){
   return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細">'+'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
-  +'<span class="place">'+esc(e.chip)+'</span><h3>'+esc(e.t)+'</h3>'
+  +placeBadge(e)+'<h3>'+esc(e.t)+'</h3>'
   +'<p class="meta">'+esc(e.time||'時間未定')+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
  }).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
@@ -1324,26 +1360,54 @@ function closeZoom(){
 
 /* ===== トップ: もうすぐのイベント横流れ =====
    益田サイトと同じ方式: 横スクロール＋ゆっくり自動送り（触ると止まる／外を触ると再開） */
+var upcomingFilter='all';
 function drawUpcoming(){
  var lane=document.getElementById('upcomingLane');
+ var viewport=document.getElementById('upcomingViewport');
  var ts=fmt(today);
- var list=EV.filter(function(e){return e.e>=ts}).sort(function(a,b){
+ var pool=EV.filter(function(e){return e.e>=ts}).sort(function(a,b){
   var ka=a.d<ts?ts:a.d, kb=b.d<ts?ts:b.d;
   if(ka!==kb)return ka<kb?-1:1;
   if(a.e!==b.e)return a.e<b.e?-1:1;
   return (a.time||'99')<(b.time||'99')?-1:1;
- }).slice(0,12);
- if(!list.length){document.getElementById('upcomingSection').hidden=true;return}
+ });
+ if(!pool.length){document.getElementById('upcomingSection').hidden=true;return}
+ function matchFilter(e){
+  if(upcomingFilter==='all')return true;
+  if(upcomingFilter.indexOf('pref:')===0)return chipPref(e.chip)===upcomingFilter.slice(5);
+  return eventRegion(e).id===upcomingFilter;
+ }
+ function countOf(f){var keep=upcomingFilter;upcomingFilter=f;var n=pool.filter(matchFilter).length;upcomingFilter=keep;return n}
+ var prefs=[['all','すべて','#493126'],['pref:島根','島根県','#17658f'],['pref:鳥取','鳥取県','#65a30d'],['pref:その他','山口・その他','#7a6a5f']];
+ var filterHtml='<div class="up-filter-row up-filter-pref">'+prefs.map(function(x){
+   var on=upcomingFilter===x[0];
+   return '<button type="button" data-up-filter="'+x[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(on?' style="background:'+x[2]+'"':'')+'><span class="dot" style="background:'+x[2]+'"></span>'+x[1]+'<span class="cnt">'+countOf(x[0])+'</span></button>';
+  }).join('')+'</div>'
+  +'<div class="up-filter-row">'+REGIONS.concat([REGION_OTHER]).map(function(r){
+   var on=upcomingFilter===r.id;
+   return '<button type="button" data-up-filter="'+r.id+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(on?' style="background:'+r.color+';color:'+(r.text||'#fff')+'"':'')+'><span class="dot" style="background:'+r.color+'"></span>'+r.label+'<span class="cnt">'+countOf(r.id)+'</span></button>';
+  }).join('')+'</div>';
+ var filters=document.getElementById('upcomingFilters');
+ filters.innerHTML=filterHtml;
+ filters.querySelectorAll('button[data-up-filter]').forEach(function(b){
+  b.onclick=function(){upcomingFilter=b.dataset.upFilter;drawUpcoming()};
+ });
+ var list=pool.filter(matchFilter).slice(0,12);
  function dp(ds){var a=ds.split('-');var d=new Date(+a[0],+a[1]-1,+a[2]);return (+a[1])+'/'+(+a[2])+'('+WD[d.getDay()]+')'}
  function cardHtml(e,clone){
   var dateTxt=e.d<ts?'開催中 〜'+dp(e.e)+'まで':dp(e.d)+(e.e!==e.d?' 〜'+dp(e.e):'');
-  return '<article class="card up-card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="'+(clone?-1:0)+'"'+(clone?' aria-hidden="true"':' aria-label="'+esc(e.t)+'の詳細"')+'>'
+  return '<article class="card up-card" data-i="'+EV.indexOf(e)+'" data-region="'+eventRegion(e).id+'" role="button" tabindex="'+(clone?-1:0)+'"'+(clone?' aria-hidden="true"':' aria-label="'+esc(e.t)+'の詳細"')+'>'
    +'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
-   +'<span class="place">'+esc(e.chip)+'</span><h3>'+esc(e.t)+'</h3>'
+   +placeBadge(e)+'<h3>'+esc(e.t)+'</h3>'
    +'<p class="meta"><span class="up-date">'+esc(dateTxt)+'</span><span class="up-time">'+esc(e.time||'時間未定')+'</span>'+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
  }
- lane.innerHTML=list.map(function(e){return cardHtml(e,false)}).join('')
-  +list.map(function(e){return cardHtml(e,true)}).join('');
+ if(!list.length){
+  lane.innerHTML='<div class="up-empty">この地域のイベントは<br>まだ登録されていません</div>';
+ }else{
+  lane.innerHTML=list.map(function(e){return cardHtml(e,false)}).join('')
+   +list.map(function(e){return cardHtml(e,true)}).join('');
+ }
+ viewport.scrollLeft=0;
  lane.querySelectorAll('.up-card').forEach(function(c){
   function go(){var e=EV[+c.dataset.i];var ds=e.d<ts?ts:e.d;var p=ds.split('-');mode='day';sel=new Date(+p[0],+p[1]-1,+p[2]);showDetail(+c.dataset.i)}
   c.onclick=go;
