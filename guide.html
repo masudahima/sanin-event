@@ -29,13 +29,13 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
 .guide-header-spacer{width:24px}
 .breadcrumb{font-size:13px;color:#8a6a58;margin:16px 2px 14px}
 .breadcrumb a{color:var(--sanin-sky-dark);font-weight:700}
-.map-card{background:#e8f6fd;border:1.5px solid #c9e6f5;border-radius:24px;padding:10px 10px 12px}
+.map-card{background:#dff2fc;border:2px solid #a5d8f2;border-radius:24px;padding:8px 8px 12px}
 .map-stage{position:relative;border-radius:18px;overflow:hidden}
 .map-stage svg{display:block;width:100%;height:auto}
-.map-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #2f6f6a;border-radius:12px;padding:4px 6px 4px 12px;text-decoration:none;color:var(--sanin-ink);box-shadow:0 2px 6px rgba(73,49,38,.14);white-space:nowrap}
-.map-label b{font-family:'Zen Maru Gothic',sans-serif;font-size:15px;font-weight:900;line-height:1.25;display:block}
-.map-label small{display:block;font-size:9.5px;font-weight:700;color:#8a6a58;line-height:1.2}
-.map-label .chev{width:20px;height:20px;border-radius:50%;background:#2f6f6a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:0 0 auto}
+.map-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:#fff;border:2.5px solid #1f5c57;border-radius:14px;padding:8px 8px 8px 13px;min-height:56px;text-decoration:none;color:var(--sanin-ink);box-shadow:0 3px 8px rgba(73,49,38,.22);white-space:nowrap}
+.map-label b{font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900;line-height:1.2;display:block}
+.map-label small{display:block;font-size:11px;font-weight:700;color:#6d4f3d;line-height:1.25}
+.map-label .chev{width:26px;height:26px;border-radius:50%;background:#1f5c57;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:0 0 auto}
 .map-label:active{transform:translate(-50%,-50%) scale(.96)}
 .map-note{font-size:11.5px;color:#765849;margin-top:10px;padding:0 4px}
 .find-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -74,35 +74,39 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;backgroun
   <!-- 地図風エリア選択（自作の簡略地図） -->
   <section class="map-card" aria-label="地域を選ぶ">
     <div class="map-stage">
-      <svg viewBox="0 0 360 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="山陰の簡略地図">
-        <rect width="360" height="238" fill="#cdeefb"/>
-        <text x="26" y="66" font-size="13" font-weight="700" fill="#5b8aa6" letter-spacing="4">日本海</text>
+      <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="山陰の簡略地図">
+        <rect width="360" height="320" fill="#9fd7f2"/>
+        <text x="12" y="78" font-size="15" font-weight="700" fill="#17658f" letter-spacing="4">日本海</text>
         <!-- 隠岐 -->
-        <path d="M150 26 q14-10 26-2 q10 7 2 16 q-9 10-24 6 q-14-4-4-20Z" fill="#fdf3d8" stroke="#d9c48f" stroke-width="1.5"/>
+        <path d="M140 44 q18-14 36-4 q14 9 4 22 q-12 14-33 9 q-20-5-7-27Z" fill="#ffefc4" stroke="#a8842f" stroke-width="2.5"/>
         <!-- 本州（山陰） -->
-        <path d="M8 238 L8 196 Q20 168 52 160 Q86 152 104 138 Q128 120 158 116 Q196 112 224 102 Q258 90 292 92 Q330 94 360 104 L360 238 Z" fill="#fdf3d8" stroke="#d9c48f" stroke-width="1.5"/>
-        <path d="M8 238 L8 214 Q90 196 170 198 Q270 200 360 214 L360 238 Z" fill="#f3e5bd"/>
-        <text x="118" y="196" font-size="12" font-weight="700" fill="#a08a5a">島根県</text>
-        <text x="268" y="150" font-size="12" font-weight="700" fill="#a08a5a">鳥取県</text>
-        <text x="96" y="226" font-size="10" fill="#b3a07c">山口県</text>
-        <text x="212" y="226" font-size="10" fill="#b3a07c">広島県・岡山県</text>
+        <path d="M0 320 L0 232 Q28 198 68 187 Q104 177 130 156 Q160 134 196 127 Q236 119 272 111 Q322 104 360 118 L360 320 Z" fill="#ffefc4" stroke="#a8842f" stroke-width="3"/>
+        <!-- 南側の県 -->
+        <path d="M0 320 L0 282 Q100 262 190 264 Q290 266 360 282 L360 320 Z" fill="#e9dcbc"/>
+        <path d="M0 282 Q100 262 190 264 Q290 266 360 282" fill="none" stroke="#b39b62" stroke-width="2" stroke-dasharray="6 5"/>
+        <!-- 島根・鳥取の県境 -->
+        <path d="M240 120 Q233 190 242 264" fill="none" stroke="#8a6a2a" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <text x="84" y="254" font-size="15" font-weight="700" fill="#7a5c1e">島根県</text>
+        <text x="272" y="246" font-size="15" font-weight="700" fill="#7a5c1e">鳥取県</text>
+        <text x="70" y="306" font-size="11.5" font-weight="700" fill="#8a7648">山口県</text>
+        <text x="196" y="306" font-size="11.5" font-weight="700" fill="#8a7648">広島県・岡山県</text>
         <!-- 地点ドット -->
-        <g fill="#2f6f6a">
-          <circle cx="58" cy="162" r="3.5"/><circle cx="128" cy="130" r="3.5"/>
-          <circle cx="176" cy="118" r="3.5"/><circle cx="186" cy="40" r="3.5"/>
-          <circle cx="214" cy="112" r="3.5"/><circle cx="262" cy="100" r="3.5"/>
-          <circle cx="318" cy="102" r="3.5"/>
+        <g fill="#e85d4f" stroke="#fff" stroke-width="2">
+          <circle cx="64" cy="192" r="5.5"/><circle cx="128" cy="154" r="5.5"/>
+          <circle cx="178" cy="132" r="5.5"/><circle cx="172" cy="52" r="5.5"/>
+          <circle cx="216" cy="124" r="5.5"/><circle cx="264" cy="112" r="5.5"/>
+          <circle cx="320" cy="118" r="5.5"/>
         </g>
-        <text x="306" y="24" font-size="9" fill="#5b8aa6">50km</text>
-        <path d="M292 30 h52" stroke="#5b8aa6" stroke-width="1.5"/>
+        <text x="302" y="26" font-size="11" font-weight="700" fill="#17658f">50km</text>
+        <path d="M292 34 h56" stroke="#17658f" stroke-width="2"/>
       </svg>
-      <a class="map-label" href="#region-oki" style="left:38%;top:16%"><span><b>隠岐</b><small>隠岐</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-iwami" style="left:17%;top:60%"><span><b>石見</b><small>島根西部</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-izumo" style="left:29%;top:45%"><span><b>出雲</b><small>島根中部</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-matsue" style="left:53%;top:35%"><span><b>松江</b><small>島根東部</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-yonago" style="left:60%;top:60%"><span><b>米子</b><small>鳥取西部</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-kurayoshi" style="left:76%;top:36%"><span><b>倉吉</b><small>鳥取中部</small></span><span class="chev">›</span></a>
-      <a class="map-label" href="#region-tottori" style="left:87%;top:58%"><span><b>鳥取</b><small>鳥取東部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-oki" style="left:30%;top:11%"><span><b>隠岐</b><small>隠岐</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-iwami" style="left:18%;top:66%"><span><b>石見</b><small>島根西部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-izumo" style="left:28%;top:39%"><span><b>出雲</b><small>島根中部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-matsue" style="left:58%;top:31%"><span><b>松江</b><small>島根東部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-yonago" style="left:56%;top:63%"><span><b>米子</b><small>鳥取西部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-kurayoshi" style="left:85%;top:14%"><span><b>倉吉</b><small>鳥取中部</small></span><span class="chev">›</span></a>
+      <a class="map-label" href="#region-tottori" style="left:85%;top:47%"><span><b>鳥取</b><small>鳥取東部</small></span><span class="chev">›</span></a>
     </div>
     <p class="map-note">地域名をタップすると、その地域の紹介へ移動します。地図は簡略図です。</p>
   </section>
