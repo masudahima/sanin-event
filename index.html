@@ -526,6 +526,24 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .drawer-item:hover{background:#fff3cf;color:var(--sanin-coral-dark)}
 .drawer-item--sub{font-size:14px;font-weight:400;padding:10px 16px 10px 30px;color:#765849}
 @media (prefers-reduced-motion:reduce){.nav-drawer{animation:none}}
+
+/* ===== トップ下部: 2列リンクまとめ（フッター） ===== */
+.site-footer{margin-top:44px;background:var(--sanin-cream);border-top:2px solid var(--sanin-peach)}
+.site-footer-inner{max-width:560px;margin:0 auto;padding:30px 20px 34px}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.footer-group h3{display:flex;align-items:center;gap:7px;font-family:'Zen Maru Gothic',sans-serif;font-size:13px;font-weight:900;letter-spacing:.06em;color:#8a563f;margin-bottom:8px}
+.footer-group h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sanin-coral);flex:0 0 9px}
+.footer-group:nth-child(2) h3::before{background:var(--sanin-sky)}
+.footer-group:nth-child(3) h3::before{background:var(--sanin-green)}
+.footer-group:nth-child(4) h3::before{background:var(--sanin-yellow)}
+.footer-group ul{list-style:none}
+.footer-group li{margin:0}
+.footer-link{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 2px;font-family:inherit;font-size:14px;letter-spacing:-.02em;white-space:nowrap;font-weight:700;line-height:1.5;color:var(--sanin-ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.footer-link:active,.footer-link:hover{color:var(--sanin-coral-dark)}
+.footer-brand{margin-top:30px;padding-top:24px;border-top:1.5px solid var(--sanin-peach)}
+.footer-brand-name{font-family:'Zen Maru Gothic',sans-serif;font-size:21px;font-weight:900;color:var(--sanin-ink);line-height:1.4}
+.footer-brand-tag{font-size:13px;color:#765849;margin-top:5px;line-height:1.7}
+.footer-copy{font-size:11.5px;color:#a08b7a;margin-top:18px}
 </style>
 </head>
 <body>
@@ -611,6 +629,53 @@ body{background:#fffdf8;color:var(--sanin-ink)}
         <p class="iimono-note">地酒・干物・らっきょうなど全45件。※アフィリエイトリンクを含みます</p>
       </section>
   </main>
+
+  <!-- ===== トップ下部: 2列リンクまとめ ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-cols">
+        <nav class="footer-group" aria-label="日付から探す">
+          <h3>日付から探す</h3>
+          <ul>
+            <li><button class="footer-link" data-foot-date="today">今日のイベント</button></li>
+            <li><button class="footer-link" data-foot-date="tomorrow">明日のイベント</button></li>
+            <li><button class="footer-link" data-foot-date="weekend">今週末のイベント</button></li>
+            <li><button class="footer-link" data-foot-date="month">これから1か月のイベント</button></li>
+          </ul>
+        </nav>
+        <nav class="footer-group" aria-label="エリアから探す">
+          <h3>エリアから探す</h3>
+          <ul>
+            <li><a class="footer-link" href="guide.html#region-iwami">島根県</a></li>
+            <li><a class="footer-link" href="guide.html#region-yonago">鳥取県</a></li>
+            <li><button class="footer-link" id="footAreaBtn">市町村から探す</button></li>
+            <li><a class="footer-link" href="onsen.html">温泉まとめ</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-group" aria-label="特集・ガイド">
+          <h3>特集・ガイド</h3>
+          <ul>
+            <li><a class="footer-link" href="guide.html">観光ガイド</a></li>
+            <li><a class="footer-link" href="onsen.html">温泉まとめ</a></li>
+            <li><a class="footer-link" href="iimono.html">山陰のいいもの</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-group" aria-label="マイページ">
+          <h3>マイページ</h3>
+          <ul>
+            <li><button class="footer-link" id="footSavedBtn">保存リスト</button></li>
+            <li><a class="footer-link" href="#upcomingSection">もうすぐのイベント</a></li>
+            <li><a class="footer-link" href="#topScreen">トップ（カレンダー）</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-brand">
+        <p class="footer-brand-name">山陰イベントカレンダー</p>
+        <p class="footer-brand-tag">島根と鳥取の「今日どこ行く？」を、カレンダーで見つける。</p>
+        <p class="footer-copy">イベント情報は現在の益田・浜田・津和野・萩分を中心に掲載しています。</p>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <!-- ===== 一覧画面: 日付タップ後 ===== -->
@@ -736,15 +801,27 @@ function drawCal(){
 
 function drawList(){
  var ds=fmt(sel), q=document.getElementById('q').value.trim(), wk=weekendDates();
+ var monthEnd=new Date(today);monthEnd.setMonth(monthEnd.getMonth()+1);
  var list=mode==='weekend'
   ?EV.filter(function(e){return e.d<=fmt(wk[1])&&fmt(wk[0])<=e.e})
+  :mode==='month'
+  ?EV.filter(function(e){return fmt(today)<=e.e&&e.d<=fmt(monthEnd)})
+  :mode==='saved'
+  ?EV.filter(function(e){return isSaved(e)})
   :EV.filter(function(e){return e.d<=ds&&ds<=e.e});
  if(area!=='all')list=list.filter(function(e){return e.chip===area});
  if(ticket)list=list.filter(function(e){return e.tk});
  if(q)list=list.filter(function(e){return (e.t+e.p+e.chip).indexOf(q)>=0});
  document.getElementById('dayTitle').innerHTML=mode==='weekend'
   ?'今週末('+(wk[0].getMonth()+1)+'/'+wk[0].getDate()+'・'+wk[1].getDate()+')のイベント'
+  :mode==='month'
+  ?'これから1か月のイベント'
+  :mode==='saved'
+  ?'保存リスト'
   :(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント';
+ document.getElementById('empty').innerHTML=mode==='saved'
+  ?'保存したイベントは<br>まだありません'
+  :'この日のイベントは<br>まだ登録されていません';
  document.getElementById('dayCount').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.map(function(e){
   return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細">'+'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
@@ -779,6 +856,30 @@ function showTop(){
  drawCal(); window.scrollTo(0,0);
 }
 document.getElementById('backBtn').onclick=showTop;
+/* ===== フッターのリンク ===== */
+function resetListFilters(){
+ area='all';ticket=false;document.getElementById('q').value='';
+ document.querySelectorAll('#areas button').forEach(function(x){x.classList.toggle('on',x.dataset.a==='all')});
+ document.getElementById('critName').textContent='山陰全域';
+ document.getElementById('tkBtn').classList.remove('on');
+}
+document.querySelectorAll('[data-foot-date]').forEach(function(b){
+ b.onclick=function(){
+  resetListFilters();
+  var kind=b.dataset.footDate;
+  if(kind==='weekend'){mode='weekend'}
+  else if(kind==='month'){mode='month'}
+  else{mode='day';sel=new Date(today);if(kind==='tomorrow')sel.setDate(sel.getDate()+1)}
+  showList();
+ };
+});
+document.getElementById('footAreaBtn').onclick=function(){
+ resetListFilters();mode='day';sel=new Date(today);showList();
+ document.getElementById('areas').classList.add('show');
+};
+document.getElementById('footSavedBtn').onclick=function(){
+ resetListFilters();mode='saved';showList();
+};
 document.getElementById('prev').onclick=function(){view.setMonth(view.getMonth()-1);drawCal()};
 document.getElementById('next').onclick=function(){view.setMonth(view.getMonth()+1);drawCal()};
 document.getElementById('q').addEventListener('input',drawList);
