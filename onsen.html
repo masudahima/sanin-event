@@ -52,6 +52,10 @@ button{font-family:inherit;cursor:pointer}
 .tat-cond{background:#fef3c7;color:#92400e}
 .tat-ng{background:#fee2e2;color:#991b1b}
 .tat-unknown{background:#f3ece5;color:#8a7466}
+.open-badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.open-open{background:#16a34a;color:#fff}
+.open-closed{background:#e5ddd5;color:#8a7466}
+.open-unknown{background:#fff;border:1.5px dashed #c9b8a8;color:#8a7466}
 .onsen-name{font-size:21px;font-weight:700;letter-spacing:.01em;line-height:1.35;text-wrap:balance}
 .area-row{margin:3px 0 10px;font-size:14.5px;font-weight:500;color:var(--fg-3)}
 .info-grid{display:grid;grid-template-columns:80px 1fr;font-size:15px;margin-bottom:12px;border-top:1px solid var(--border)}
@@ -108,6 +112,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="filter-wrap"><div class="filter-bar" id="region-filters"><button class="chip active" data-r="all">すべて</button><button class="chip" data-r="石見">石見（34）</button><button class="chip" data-r="出雲">出雲（30）</button><button class="chip" data-r="松江">松江（12）</button><button class="chip" data-r="隠岐">隠岐（2）</button><button class="chip" data-r="鳥取西部">鳥取西部（11）</button><button class="chip" data-r="鳥取中部">鳥取中部（11）</button><button class="chip" data-r="鳥取東部">鳥取東部（18）</button><button class="chip" data-r="山口・広島">山口・広島（10）</button></div></div>
 <div class="filter-wrap"><div class="filter-bar" id="tattoo-filters"><button class="chip active" data-t="all">タトゥーすべて</button><button class="chip" data-t="ok">タトゥーOK（2）</button><button class="chip" data-t="cond">条件付きOK（12）</button><button class="chip" data-t="ng">タトゥー不可（23）</button><button class="chip" data-t="unknown">情報なし（91）</button></div></div>
 <div class="filter-wrap"><div class="filter-bar" id="sauna-filters"><button class="chip active" data-s="all">サウナすべて</button><button class="chip" data-s="yes">サウナあり（60）</button></div></div>
+<div class="filter-wrap"><div class="filter-bar" id="open-filters"><button class="chip" id="open-now-btn" aria-pressed="false">今開いてる（今日）</button></div></div>
 <p class="count-line" id="count-line"></p>
 <div id="cards">
 <article class="card" data-region="石見" data-tattoo="ng" data-sauna="yes">
@@ -225,7 +230,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">益田温泉 MASCOS HOTEL</h2>
 <div class="area-row">駅前町（益田市）</div>
 <div class="price-line">日帰り 日中 1,210円 / 夜間 1,650円（タオルセット込）<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">11:00〜22:00（日帰り入浴・120分まで）</span><span class="il">定休日</span><span class="iv">公式に定休日の明記なし</span><span class="il">料金</span><span class="iv">日帰り 日中 1,210円 / 夜間 1,650円（タオルセット込）</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">11:00〜22:00（日帰り入浴・120分まで）</span><span class="il">定休日</span><span class="iv">なし</span><span class="il">料金</span><span class="iv">日帰り 日中 1,210円 / 夜間 1,650円（タオルセット込）</span></div>
 <div class="tag-row"><span class="tag">天然温泉</span><span class="tag">サウナ</span><span class="tag">駅前</span><span class="tag">美人の湯</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。口コミでは「タトゥーがあっても入れる」という英語口コミが複数あり、ファッションタトゥーの範囲ならOKという掲示があったという話もありますが、断定はできません。<div class="tattoo-note">出典：口コミ（公式明記なし）（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>男性はドライサウナ、女性はミストサウナ、共に水風呂完備と施設案内に明記。入浴時間は宿泊6:00〜25:00、日帰り11:00〜22:00退館。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -261,7 +266,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">ゆとりろ津和野</h2>
 <div class="area-row">津和野町</div>
 <div class="price-line">大人1,000円、子供500円（3〜12歳）、2歳以下無料 ※入湯税込み、フェイスタオル／バスタオル付<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">15:00〜22:00（最終入場21:00）</span><span class="il">定休日</span><span class="iv">定休日の明記なし。年末年始やGW等は日帰り入浴受付を休止する場合あり。事前の予告無しに日帰り入浴の中止・時間変更を行う場合あり</span><span class="il">料金</span><span class="iv">大人1,000円、子供500円（3〜12歳）、2歳以下無料 ※入湯税込み、フェイスタオル／バスタオル付</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">15:00〜22:00（最終入場21:00）</span><span class="il">定休日</span><span class="iv">年中無休（年末年始・GW等は日帰り入浴を休止する場合あり）</span><span class="il">料金</span><span class="iv">大人1,000円、子供500円（3〜12歳）、2歳以下無料 ※入湯税込み、フェイスタオル／バスタオル付</span></div>
 <div class="tag-row"><span class="tag">露天風呂</span><span class="tag">温泉宿</span><span class="tag">自家源泉</span><span class="tag">タオル付</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：条件付きOK</span>じゃらんの施設お知らせ（2026-03-26更新、施設投稿）に「タトゥー・刺青がある方につきましては、当館指定のカバーシール『2枚』で覆うことができるサイズに限り、ご入浴いただけます」と明記。<div class="tattoo-note">出典：旅行サイトの施設案内（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>大浴場にサウナはなし（旅行サイト複数がサウナなし・✕と明記）。ただしバレルサウナ・水風呂・露天風呂付き客室が1室限定のフィンランドサウナ付き特別室として案内されている。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -309,7 +314,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">美又温泉うるる</h2>
 <div class="area-row">金城町（浜田市）</div>
 <div class="price-line">未確認（MEGURU登録で大人200円引きの案内のみ公式確認）<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認（2026年12月20日オープン予定。公式は詳細を美肌パスポートMEGURUで案内）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認（MEGURU登録で大人200円引きの案内のみ公式確認）</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00～21:00（受付終了19:30）</span><span class="il">定休日</span><span class="iv">毎週水曜日（年末年始休業 12/30～翌1/3）</span><span class="il">料金</span><span class="iv">未確認（MEGURU登録で大人200円引きの案内のみ公式確認）</span></div>
 <div class="tag-row"><span class="tag">2026年12月20日オープンの新施設</span><span class="tag">源泉かけ流し＋露天風呂</span><span class="tag">美又温泉水の水風呂付きサウナ</span><span class="tag">貸切風呂3室（1室サウナ付き）</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。2026-12-20グランドオープン予定の新施設で、開業前のためタトゥー規定は未公表とみられる。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>2026-12-20オープン。大浴場は男女ともに本格サウナ室で20分ごとの自動ロウリュ、隣に約18℃の温泉水風呂、露天スペースで外気浴可、サウナ利用料は入浴料に含む。貸切風呂3室のうち1室はサウナ付き特別室（2時間、平日6,000円・土日祝7,000円）。営業10:00〜21:00最終受付19:30。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -333,7 +338,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">旭温泉 しろつの荘（本館）</h2>
 <div class="area-row">旭町（浜田市）</div>
 <div class="price-line">本館500円、家族風呂は1人800円・2人1,500円・3人2,100円（しまね観光ナビ）<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認（しまね観光ナビに営業時間の記載なし。過去の特集記事では9:00～21:00）</span><span class="il">定休日</span><span class="iv">本館は不定休（別館は休業中）</span><span class="il">料金</span><span class="iv">本館500円、家族風呂は1人800円・2人1,500円・3人2,100円（しまね観光ナビ）</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">9:00～21:00（最終受付20:30、しまね観光ナビ）</span><span class="il">定休日</span><span class="iv">本館は不定休（別館は休業中）</span><span class="il">料金</span><span class="iv">本館500円、家族風呂は1人800円・2人1,500円・3人2,100円（しまね観光ナビ）</span></div>
 <div class="tag-row"><span class="tag">旭温泉の旅館で日帰り可</span><span class="tag">アルカリ性単純泉</span><span class="tag">家族風呂あり</span><span class="tag">温泉総選挙・歴史文化部門1位の温泉地</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。しまね観光ナビにタトゥー記載なし。家族風呂あり。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>ニフティ温泉の特徴は大浴場（内湯岩風呂・露天風呂）・中浴場（檜家族風呂）で、温泉の特徴にもサウナ記載なし。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -369,7 +374,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">有福温泉 よしだや</h2>
 <div class="area-row">有福温泉町（江津市）</div>
 <div class="price-line">1人1,000円、幼児・小学生800円、乳児500円。貸切温泉は2名3,800円・3名4,500円・4名5,200円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り温泉 開放時間6:30～22:30（入浴は1時間まで、公式サイト）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">1人1,000円、幼児・小学生800円、乳児500円。貸切温泉は2名3,800円・3名4,500円・4名5,200円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り温泉 開放時間6:30～22:30（入浴は1時間まで、公式サイト）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">1人1,000円、幼児・小学生800円、乳児500円。貸切温泉は2名3,800円・3名4,500円・4名5,200円</span></div>
 <div class="tag-row"><span class="tag">自家源泉かけ流し（加熱・加水・消毒なし）</span><span class="tag">貸切風呂あり</span><span class="tag">創業300年余の老舗旅館</span><span class="tag">美肌の湯</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。しまね観光ナビにタトゥー記載なし。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>Yahoo!トラベル・じゃらんがいずれもサウナなし・男0女0と明記。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -513,7 +518,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">湯迫温泉旅館</h2>
 <div class="area-row">大田市</div>
 <div class="price-line">16:00まで400円 / 16:00以降（サウナ付）500円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 10:00〜21:00</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">16:00まで400円 / 16:00以降（サウナ付）500円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 10:00〜21:00</span><span class="il">定休日</span><span class="iv">水曜日（日帰り入浴）</span><span class="il">料金</span><span class="iv">16:00まで400円 / 16:00以降（サウナ付）500円</span></div>
 <div class="tag-row"><span class="tag">温泉旅館</span><span class="tag">貸切湯あり</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。施設固有の可否情報見つからず。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：未確認</span>公式・観光協会で確認できず。楽天・じゃらん案内では男女ともサウナ・水風呂あり、Yahoo!トラベル案内では「サウナなし」と食い違い。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -549,7 +554,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">亀嵩温泉 玉峰山荘</h2>
 <div class="area-row">奥出雲町</div>
 <div class="price-line">中学生以上700円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00～19:30（最終受付19:00）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">中学生以上700円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00～19:30（最終受付19:00）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">中学生以上700円</span></div>
 
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。施設固有の可否情報見つからず。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>公式日帰り温泉案内に露天風呂・大浴場・ジェット風呂・遠赤外線サウナ。男女・水風呂・外気浴は公式記載なし（ゆこゆこ案内では水風呂完備・男女入替制）。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -573,7 +578,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">国民宿舎 清嵐荘（出雲湯村温泉）</h2>
 <div class="area-row">雲南市</div>
 <div class="price-line">大人600円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴11:30～20:00（最終受付19:30）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">大人600円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴11:30～20:00（最終受付19:30）</span><span class="il">定休日</span><span class="iv">年中無休（年に2〜3回、不定期で休みあり）</span><span class="il">料金</span><span class="iv">大人600円</span></div>
 
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。一般注意書きのみで施設固有の可否情報見つからず。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：未確認</span>公式館内案内は大浴場・貸切家族風呂のみでサウナ記載なし。ゆこゆこ・じゃらん案内では男女ともサウナなし（入替制）。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -681,7 +686,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">湖畔の温泉宿くにびき</h2>
 <div class="area-row">出雲市</div>
 <div class="price-line">平日 大人800円 / 土日祝 850円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">平日 大人800円 / 土日祝 850円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">月・火曜日 15:00～21:00、水～日曜日 10:00～21:00（最終受付20:30）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">平日 大人800円 / 土日祝 850円</span></div>
 <div class="tag-row"><span class="tag">湖陵温泉</span><span class="tag">神西湖畔</span><span class="tag">露天風呂</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。施設固有の可否情報見つからず。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：未確認</span>公式・観光協会で確認できず。じゃらん・ゆこゆこ・一休案内では男女ともサウナなし。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -693,7 +698,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">湯元 湯の川</h2>
 <div class="area-row">出雲市</div>
 <div class="price-line">未確認（公式表示に食い違いがあるため要確認）<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 10:00～15:30</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span></div>
 <div class="tag-row"><span class="tag">湯の川温泉</span><span class="tag">源泉かけ流し</span><span class="tag">貸切風呂</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。温泉ガイドも「タトゥーの方針は公式に明記されていません」。<div class="tattoo-note">出典：口コミ（公式明記なし）（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：未確認</span>公式・観光協会で確認できず。JTB施設案内では「サウナ有無 なし」。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -813,7 +818,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">ふれあいプラザ（さぎの湯温泉）</h2>
 <div class="area-row">安来市</div>
 <div class="price-line">入浴のみ 大人550円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00〜21:00（最終受付 20:30）</span><span class="il">定休日</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span><span class="il">料金</span><span class="iv">入浴のみ 大人550円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00〜21:00（最終受付 20:30）</span><span class="il">定休日</span><span class="iv">毎週月曜日（祝日の場合は翌日）</span><span class="il">料金</span><span class="iv">入浴のみ 大人550円</span></div>
 <div class="tag-row"><span class="tag">大浴場</span><span class="tag">露天風呂</span><span class="tag">家族風呂</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。施設固有の可否情報見つからず。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>公式観光ガイド（Locally）に大浴場・露天風呂・麦飯石サウナ。男女・水風呂・外気浴は公式記載なし（楽天案内では低温サウナ）。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -981,7 +986,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">ホテル玉泉</h2>
 <div class="area-row">松江市</div>
 <div class="price-line">未確認（公式表示に食い違いがあるため要確認）<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日中 12:00〜15:00（最終受付 14:30）/ 夜間 18:00〜21:00</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日中 12:00〜15:00（最終受付 14:30）/ 夜間 18:00〜21:00</span><span class="il">定休日</span><span class="iv">未確認（施設は年中無休だが日帰り入浴の定休日は公式未確認）</span><span class="il">料金</span><span class="iv">未確認（公式表示に食い違いがあるため要確認）</span></div>
 <div class="tag-row"><span class="tag">玉造温泉</span><span class="tag">大浴場「神戸湯殿」</span><span class="tag">露天風呂</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：条件付きOK</span>刺青・タトゥー（シール類含む）の大浴場利用は原則お断り。ただし10cm×15cmのカバーシール1枚で完全に覆える範囲のみ貼付状態で利用可、シールはフロント販売、覆いきれない場合は利用不可。<div class="tattoo-note">出典：施設公式サイトの明記（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>男女入替の両大浴場にドライサウナ、水風呂なし、露天に整いスペース（外気浴）、サウナ15時〜23時30分と施設案内。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -993,7 +998,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">ホテル一畑</h2>
 <div class="area-row">松江市</div>
 <div class="price-line">大人 1,500円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">水〜日曜日 7:00〜10:00・13:00〜22:00 / 月・火曜日 7:00〜9:00・16:00〜22:00</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">大人 1,500円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">水〜日曜日 7:00〜10:00・13:00〜22:00 / 月・火曜日 7:00〜9:00・16:00〜22:00</span><span class="il">定休日</span><span class="iv">なし（年中無休）</span><span class="il">料金</span><span class="iv">大人 1,500円</span></div>
 <div class="tag-row"><span class="tag">松江しんじ湖温泉</span><span class="tag">展望大浴場</span><span class="tag">宍道湖の眺望</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：不可</span>公式FAQで入れ墨・タトゥーのある方は入浴をご遠慮ください、ファッション・宗教上の理由でも同様と回答。<div class="tattoo-note">出典：施設公式サイトの明記（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>男女ともオートロウリュ付きサウナ（80〜90度）と水風呂（15〜18度）、外気浴なしで浴室内に椅子。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1101,7 +1106,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">おーゆ・ランド</h2>
 <div class="area-row">米子市</div>
 <div class="price-line">大人（高校生以上）550円、中学生350円、小学生200円、乳幼児100円、サウナ付800円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">大浴場10:00〜23:00（最終受付22:30）、毎月第3月曜日は正午から営業</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">大人（高校生以上）550円、中学生350円、小学生200円、乳幼児100円、サウナ付800円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">大浴場10:00〜23:00（最終受付22:30）、毎月第3月曜日は正午から営業</span><span class="il">定休日</span><span class="iv">なし（毎月第3月曜日は正午から営業）</span><span class="il">料金</span><span class="iv">大人（高校生以上）550円、中学生350円、小学生200円、乳幼児100円、サウナ付800円</span></div>
 
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：不可</span>公式利用案内に「刺青・タトゥ及び泥酔の方、ペット類の入館を堅くお断りいたします」と明記。<div class="tattoo-note">出典：施設公式サイトの明記（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>大浴場に遠赤外線・ミストサウナ（別料金、男女週替わり）、プライベートサウナ付き貸切風呂もあり水風呂・ととのいスペース付き90分。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1173,7 +1178,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">メルキュール鳥取大山リゾート＆スパ</h2>
 <div class="area-row">伯耆町</div>
 <div class="price-line">13歳以上 月〜金1,500円 / 土日祝日・特定日2,000円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 6:00〜10:00（最終受付 9:30）/ 15:00〜23:00（最終受付 22:30）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">13歳以上 月〜金1,500円 / 土日祝日・特定日2,000円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 6:00〜10:00（最終受付 9:30）/ 15:00〜23:00（最終受付 22:30）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">13歳以上 月〜金1,500円 / 土日祝日・特定日2,000円</span></div>
 <div class="tag-row"><span class="tag">露天風呂が温泉</span><span class="tag">壺湯</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：条件付きOK</span>大浴場は入れ墨・タトゥーの方をお断りするが、8cm×10cmのカバーシール2枚で隠せる場合のみ利用可、シールはフロント販売と施設案内。<div class="tattoo-note">出典：旅行サイトの施設案内（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>大浴場にサウナと水風呂完備と運営会社プレスリリース、種類・男女区分・外気浴は未確認。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1269,7 +1274,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">千年島の一軒宿 千年亭</h2>
 <div class="area-row">湯梨浜町</div>
 <div class="price-line">大人 1,000円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 11:00〜14:00</span><span class="il">定休日</span><span class="iv">未確認（日によって変更・受入不可の場合あり）</span><span class="il">料金</span><span class="iv">大人 1,000円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 11:00〜14:00</span><span class="il">定休日</span><span class="iv">未確認（日帰り入浴は不定期、事前に問い合わせ）</span><span class="il">料金</span><span class="iv">大人 1,000円</span></div>
 <div class="tag-row"><span class="tag">はわい温泉</span><span class="tag">湖上露天風呂</span><span class="tag">展望大浴場</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。タトゥー方針は公式に明記されていないと温泉ガイドが記載。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>JTB・近畿日本ツーリストの施設案内でサウナなし、大浴場・露天・貸切露天のみ。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1281,7 +1286,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">鹿鳴館</h2>
 <div class="area-row">湯梨浜町</div>
 <div class="price-line">大人 800円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 15:00〜20:00</span><span class="il">定休日</span><span class="iv">未確認（日によって変更・受入不可の場合あり）</span><span class="il">料金</span><span class="iv">大人 800円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 15:00〜20:00</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">大人 800円</span></div>
 <div class="tag-row"><span class="tag">はわい温泉・東郷温泉</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：不可</span>刺青やタトゥーのあるお客様は敷地内の大浴場をご利用いただけません。公式サイトでの明記は未確認。<div class="tattoo-note">出典：旅行サイトの施設案内（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>じゃらん施設案内でサウナ男0・女0、男女別内湯のみ。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1305,7 +1310,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">国民宿舎 水明荘</h2>
 <div class="area-row">湯梨浜町</div>
 <div class="price-line">大人 770円<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 10:30〜13:00</span><span class="il">定休日</span><span class="iv">未確認（日によって変更・受入不可の場合あり）</span><span class="il">料金</span><span class="iv">大人 770円</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 10:30〜13:00</span><span class="il">定休日</span><span class="iv">不定休（日によって変更・受入不可の場合あり）</span><span class="il">料金</span><span class="iv">大人 770円</span></div>
 <div class="tag-row"><span class="tag">東郷温泉</span><span class="tag">大浴場</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。公営国民宿舎案内の浴場案内にタトゥー記載なし。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>公営国民宿舎案内の浴場は大浴場・展望露天風呂・貸切風呂2・飲泉湯でサウナ記載なし、ゆこゆこでもサウナ×。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1329,7 +1334,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">岩井ゆかむり温泉</h2>
 <div class="area-row">岩美町</div>
 <div class="price-line">未確認<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">6:00〜22:00</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">6:00〜22:00</span><span class="il">定休日</span><span class="iv">不定休（6月・11月に清掃休館あり）</span><span class="il">料金</span><span class="iv">未確認</span></div>
 
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。タトゥー可否を確認できる情報は見つからなかった。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>共同浴場で浴槽のみ、サウナや食事処の設備はないと紹介されている。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1377,7 +1382,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">温泉館ホットピア鹿野</h2>
 <div class="area-row">鳥取市</div>
 <div class="price-line">未確認<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00～22:00</span><span class="il">定休日</span><span class="iv">毎月第1木曜日</span><span class="il">料金</span><span class="iv">未確認</span></div>
 
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：不可</span>刺青、タトゥーなどのある方の入浴は禁止しております。公式明記は未確認で、温泉ガイドは公式に明記されていないとしている。<div class="tattoo-note">出典：旅行サイトの施設案内（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>サウナ・水風呂・ジャグジー・露天風呂あり、男女別内湯と露天。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1473,7 +1478,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">鳥取ぽかぽか温泉</h2>
 <div class="area-row">鳥取市</div>
 <div class="price-line">未確認<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">平日10:00〜25:00、土日祝8:00〜25:00（最終受付24:30）</span><span class="il">定休日</span><span class="iv">毎月第2火曜日</span><span class="il">料金</span><span class="iv">未確認</span></div>
 <div class="tag-row"><span class="tag">天然温泉</span><span class="tag">露天風呂</span><span class="tag">岩盤浴</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：不可</span>刺青、タトゥー（シール類含む）の入館はお断り。アソビュー注意事項と公式確認をうたう紹介記事の両方に明記。<div class="tattoo-note">出典：旅行サイトの施設案内（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：あり</span>2種類のサウナと岩盤浴美汗洞あり、岩盤浴エリアには男女一緒の熱風炉サウナでセルフロウリュ可との紹介あり、水風呂は口コミのみで公式未確認。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1485,7 +1490,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">宝喜温泉館</h2>
 <div class="area-row">鳥取市</div>
 <div class="price-line">未確認<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">未確認</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">未確認</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">10:00〜22:00（最終受付21:30）</span><span class="il">定休日</span><span class="iv">毎月第3水曜日（祝日の場合は翌日）</span><span class="il">料金</span><span class="iv">未確認</span></div>
 <div class="tag-row"><span class="tag">源泉かけ流し</span><span class="tag">歩行湯</span><span class="tag">うたせ湯</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。タトゥー可否を確認できる情報は見つからなかった。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>サウナと露天風呂はなし、水風呂・歩行湯・打たせ湯・寝湯あり。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1509,7 +1514,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">国民宿舎 山紫苑</h2>
 <div class="area-row">鳥取市</div>
 <div class="price-line">未確認<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 通常11:00〜21:00（最終受付 20:00）。日程により短縮あり</span><span class="il">定休日</span><span class="iv">未確認（休館日の個別告知あり）</span><span class="il">料金</span><span class="iv">未確認</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴 通常11:00〜21:00（最終受付 20:00）。日程により短縮あり</span><span class="il">定休日</span><span class="iv">不定休（休館日の個別告知あり）</span><span class="il">料金</span><span class="iv">未確認</span></div>
 <div class="tag-row"><span class="tag">鹿野温泉</span><span class="tag">庭園露天風呂</span><span class="tag">展望風呂</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。タトゥー可否を確認できる情報は見つからなかった。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>ゆこゆこ・じゃらん施設案内で全浴場サウナ×、大浴場・庭園露天・展望浴場のみ。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1617,7 +1622,7 @@ button{font-family:inherit;cursor:pointer}
 <h2 class="onsen-name">萩観光ホテル</h2>
 <div class="area-row">笠山（萩市）</div>
 <div class="price-line">大人（中学生以上）1,000円、小学生500円、未就学児は親同伴で無料<span class="tap-hint">詳細 ▾</span></div>
-<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴15:30～20:00（最終受付は未確認）</span><span class="il">定休日</span><span class="iv">未確認</span><span class="il">料金</span><span class="iv">大人（中学生以上）1,000円、小学生500円、未就学児は親同伴で無料</span></div>
+<div class="info-grid"><span class="il">営業時間</span><span class="iv">日帰り入浴15:30～20:00（最終受付は未確認）</span><span class="il">定休日</span><span class="iv">不定休</span><span class="il">料金</span><span class="iv">大人（中学生以上）1,000円、小学生500円、未就学児は親同伴で無料</span></div>
 <div class="tag-row"><span class="tag">はぎ温泉</span><span class="tag">萩湾一望の展望露天風呂</span><span class="tag">展望大浴場</span><span class="tag">笠山中腹</span></div>
 <div class="tattoo-wrap"><button class="tattoo-btn" type="button">タトゥー・サウナについて<span class="chev">▾</span></button>
 <div class="tattoo-panel" hidden><div class="detail-sec"><span class="detail-label">タトゥー：情報なし</span>公式明記なし。タトゥー可否を確認できる情報は見つからなかった。<div class="tattoo-note">出典：公式サイト等に記載が見つかりませんでした（2026年12月19日確認）</div></div><div class="detail-sec"><span class="detail-label">サウナ：なし</span>JTB・近畿日本ツーリスト・ゆこゆこの施設案内でサウナなし、大浴場と展望露天風呂のみ。</div><div class="tattoo-note">※目安です。確実なことは各施設へお問い合わせください。</div></div></div>
@@ -1648,7 +1653,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="link-btns"><a class="link-btn" href="https://yamaguchi-city.jp/details/ca_yunoki.html" target="_blank" rel="noopener">公式サイト</a></div>
 </div></div></article>
 </div>
-<p class="note">営業時間・料金・タトゥー可否・サウナの有無は変更になる場合があります。<br>タトゥーは公式明記を優先し、公式に記載がない施設は「情報なし」としています。<br>お出かけ前に各施設の公式情報でご確認ください。</p>
+<p class="note">営業時間・料金・タトゥー可否・サウナの有無は変更になる場合があります。<br>タトゥーは公式明記を優先し、公式に記載がない施設は「情報なし」としています。<br>「今開いてる（今日）」は定休日と営業時間からの目安です。年末年始・臨時休業・祝日の振替は公式でご確認ください。<br>お出かけ前に各施設の公式情報でご確認ください。</p>
 </div>
 <script>
 (function(){
@@ -1658,7 +1663,7 @@ button{font-family:inherit;cursor:pointer}
  function apply(){
   var n=0;
   cards.forEach(function(c){
-   var show=(region==='all'||c.dataset.region===region)&&(tattoo==='all'||c.dataset.tattoo===tattoo)&&(sauna==='all'||c.dataset.sauna===sauna);
+   var show=(region==='all'||c.dataset.region===region)&&(tattoo==='all'||c.dataset.tattoo===tattoo)&&(sauna==='all'||c.dataset.sauna===sauna)&&!c.dataset.openHidden;
    c.style.display=show?'':'none'; if(show)n++;
   });
   line.textContent=n+'か所を表示中（カードをタップで詳細）';
@@ -1683,7 +1688,245 @@ button{font-family:inherit;cursor:pointer}
   cards.forEach(function(x){x.classList.remove('open')});
   if(!was)c.classList.add('open');
  });
+ window.__onsenApply=apply;
  apply();
+})();
+</script>
+<script>
+(function(){
+ var DOW={'日':0,'月':1,'火':2,'水':3,'木':4,'金':5,'土':6};
+ var HOLIDAYS=new Set(['2026-01-01','2026-01-12','2026-02-11','2026-02-23','2026-03-20','2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-07-20','2026-08-11','2026-09-21','2026-09-22','2026-09-23','2026-10-12','2026-11-03','2026-11-23','2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23']);
+ function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+ function isHoliday(d){return HOLIDAYS.has(dateKey(d));}
+ function nowJST(){
+  var q=new URLSearchParams(location.search).get('now');
+  if(q){var m=q.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);}
+  return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+ }
+ function nthWeekday(d){return Math.floor((d.getDate()-1)/7)+1;}
+ function isLastWeekday(d){var n=new Date(d);n.setDate(n.getDate()+7);return n.getMonth()!==d.getMonth();}
+ function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+ // 曜日定休の判定。base=定休曜日配列, mode: plain|holidayOpen|shift
+ function weekdayClosed(base,mode,now,nthList,lastOnly){
+  function match(d){
+   if(base.indexOf(d.getDay())<0)return false;
+   if(nthList&&nthList.indexOf(nthWeekday(d))<0)return false;
+   if(lastOnly&&!isLastWeekday(d))return false;
+   return true;
+  }
+  if(mode==='holidayOpen')return match(now)&&!isHoliday(now);
+  if(mode==='shift'){
+   if(match(now)&&!isHoliday(now))return true;
+   var y=addDays(now,-1);
+   return match(y)&&isHoliday(y);
+  }
+  return match(now);
+ }
+ function closedToday(name,hours,closed,now){
+  // 戻り値: true=定休日 false=営業日 null=判定不可
+  if(/^未確認/.test(closed)||/明記なし/.test(closed)||/不定期営業/.test(closed))return null;
+  if(/曜日は\d{1,2}:\d{2}[〜～]\d{1,2}:\d{2}休業/.test(closed))return false;
+  var c=closed;
+  // 年末年始などの日付範囲 12/29～翌1/2 形式
+  var rm=c.match(/(\d{1,2})\/(\d{1,2})\s*[〜～]\s*(翌)?(\d{1,2})\/(\d{1,2})/);
+  if(rm){
+   var md=(now.getMonth()+1)*100+now.getDate(),a=(+rm[1])*100+(+rm[2]),b=(+rm[4])*100+(+rm[5]);
+   if(rm[3]||b<a){if(md>=a||md<=b)return true;}else if(md>=a&&md<=b)return true;
+   c=c.replace(rm[0],'');
+   if(!/[日月火水木金土]曜/.test(c)&&!/毎月|毎年|元日|1月1日/.test(c))return false;
+  }
+  if(/5と0のつく日/.test(c))return now.getDate()%5===0;
+  var dm=c.match(/毎月([\d・、]+)日/);
+  if(dm)return dm[1].split(/[・、]/).map(Number).indexOf(now.getDate())>=0;
+  if(/毎年(\d{1,2})月第(\d)([日月火水木金土])曜日/.test(c)){
+   var ym=c.match(/毎年(\d{1,2})月第(\d)([日月火水木金土])曜日/);
+   return now.getMonth()+1===+ym[1]&&nthWeekday(now)===+ym[2]&&now.getDay()===DOW[ym[3]];
+  }
+  if(/^(年中無休|なし|無休|不定休)/.test(c))return false;
+  if(/不定休/.test(c)&&!/[日月火水木金土]曜/.test(c))return false;
+  // 曜日パターン抽出
+  var base=null,nthList=null,lastOnly=false;
+  var rangeM=c.match(/([日月火水木金土])〜([日月火水木金土])曜日/);
+  var nthM=c.match(/第([\d・]+)([日月火水木金土])曜日/);
+  var lastM=c.match(/最終([日月火水木金土])曜日/);
+  if(rangeM){base=[];var s=DOW[rangeM[1]],e=DOW[rangeM[2]];for(var i=s;;i=(i+1)%7){base.push(i);if(i===e)break;}}
+  else{
+   var listM=c.match(/([日月火水木金土](?:[・、][日月火水木金土])+)曜/);
+   if(listM)base=listM[1].split(/[・、]/).map(function(x){return DOW[x];});
+   else{var singleM=c.match(/([日月火水木金土])曜/);if(singleM)base=[DOW[singleM[1]]];}
+  }
+  if(!base){
+   if(/元日|1月1日/.test(c))return now.getMonth()===0&&now.getDate()===1;
+   return null;
+  }
+  if(nthM){nthList=nthM[1].split('・').map(Number);base=[DOW[nthM[2]]];}
+  if(lastM&&/毎週/.test(c)){
+   // 毎週X曜日・毎月最終Y曜日 型
+   var weekly=base.filter(function(d){return d!==DOW[lastM[1]];});
+   var mode0=/祝/.test(c)&&/営業/.test(c)?'holidayOpen':(/翌/.test(c)?'shift':'plain');
+   if(weekly.length&&weekdayClosed(weekly,mode0,now,null,false))return true;
+   return weekdayClosed([DOW[lastM[1]]],mode0,now,null,true);
+  }
+  if(lastM)lastOnly=true;
+  var mode='plain';
+  if(/翌/.test(c)||/水曜休み/.test(c))mode='shift';
+  else if(/祝/.test(c)&&(/営業/.test(c)||/除く/.test(c)))mode='holidayOpen';
+  if(weekdayClosed(base,mode,now,nthList,lastOnly))return true;
+  if(/元日/.test(c)&&now.getMonth()===0&&now.getDate()===1)return true;
+  return false;
+ }
+ function parseRanges(text){
+  var out=[],re=/(\d{1,2}):(\d{2})\s*[〜～]\s*(翌)?(\d{1,2}):(\d{2})/g,m;
+  while((m=re.exec(text))){
+   var o=(+m[1])*60+(+m[2]),e=(+m[4])*60+(+m[5]);
+   if(m[3]||e<=o)e+=1440;
+   out.push([o,e]);
+  }
+  return out;
+ }
+ function isWeekendOrHoliday(d){return d.getDay()===0||d.getDay()===6||isHoliday(d);}
+ // 複雑な施設の個別判定: {ranges:[[分,分]...]} / {closed:true} / {unknown:true} / null=通常判定
+ var OVERRIDES={
+  '美又温泉 かめや旅館':function(){return{unknown:true};},
+  '観水庭こぜにや':function(){return{unknown:true};},
+  '柿木温泉':function(now){var mo=now.getMonth()+1;return{ranges:[mo>=4&&mo<=11?[660,1200]:[660,1140]]};},
+  '国民宿舎 千畳苑（ヘルストン展望大浴場）':function(now){var mo=now.getMonth()+1;
+   if((mo===7&&now.getDate()>=15)||(mo===8&&now.getDate()<=25))return{ranges:[[1020,1200]]};
+   if(now.getDay()===2)return{ranges:[[780,1200]]};
+   return{ranges:[[600,1200]]};},
+  '湯屋温泉元湯 子安華湯館':function(now){return{ranges:[now.getDay()===0?[720,1260]:[840,1260]]};},
+  '有福温泉 さつき湯':function(now){return{ranges:[now.getDay()===2?[420,1320]:[600,1260]]};},
+  '泉薬湯 温泉津温泉元湯':function(now){var mo=now.getMonth()+1;
+   if(now.getDay()===1||now.getDay()===4)return{ranges:[[360,480]]};
+   return{ranges:[[360,(mo>=3&&mo<=11)?1200:1140]]};},
+  '三瓶温泉・志学薬師 鶴の湯':function(now){var mo=now.getMonth()+1;
+   var winter=(mo>=11||mo<=3||(mo===4&&now.getDate()<=15));
+   return{ranges:[[720,winter?1200:1260]]};},
+  '佐白温泉 長者の湯':function(now){var mo=now.getMonth()+1;return{ranges:[mo>=4&&mo<=11?[540,1260]:[600,1260]]};},
+  '加田の湯':function(now){var mo=now.getMonth()+1,summer=mo>=5&&mo<=9;
+   var o=isWeekendOrHoliday(now)?600:660,e=summer?1200:1140;return{ranges:[[o,e]]};},
+  '波多温泉 満壽の湯':function(now){var mo=now.getMonth()+1;
+   if(mo===12||mo<=2)return{unknown:true};return{ranges:[[600,1200]]};},
+  '斐乃上温泉 斐乃上荘':function(now){
+   if(now.getFullYear()===2026&&now.getMonth()===11){
+    if(now.getDay()===2||now.getDay()===3)return{closed:true};
+    return{ranges:[[690,1110]],full:true};}
+   if(now.getFullYear()===2027&&(now.getMonth()===0||now.getMonth()===1)){
+    if(now.getDay()>=1&&now.getDay()<=4)return{closed:true};
+    return{ranges:[[720,1020]],full:true};}
+   return{unknown:true};},
+  'さぎの湯温泉 竹葉':function(now){return{ranges:[now.getDay()===1?[960,1260]:[660,1260]]};},
+  'さぎの湯温泉 安来苑':function(){return{ranges:[[720,900]]};},
+  '玉造温泉ゆ～ゆ':function(now){
+   if(now.getDay()===0||isHoliday(now))return{ranges:[[360,480],[600,1320]]};
+   return{ranges:[[600,1320]]};},
+  '玉造国際ホテル RIVAGE CHORAKU':function(now){
+   return{ranges:now.getDay()===2?[[360,480],[900,1260]]:[[360,540],[720,1260]]};},
+  'ホテル一畑':function(now){
+   return{ranges:(now.getDay()===1||now.getDay()===2)?[[420,540],[960,1320]]:[[420,600],[780,1320]]};},
+  'みなと温泉 ほのかみ':function(){return{ranges:[[600,1260]]};},
+  'おーゆ・ランド':function(now){
+   if(now.getDay()===1&&nthWeekday(now)===3)return{ranges:[[720,1380]]};
+   return{ranges:[[600,1380]]};},
+  '淀江ゆめ温泉 白鳳の里':function(now){return{ranges:[[600,isWeekendOrHoliday(now)?1320:1260]]};},
+  '株湯':function(now){return{ranges:[now.getDay()===1?[600,1260]:[480,1260]]};},
+  'ゆアシス東郷龍鳳閣':function(){return{ranges:[[600,1290]]};},
+  '依山楼岩崎':function(now){return{ranges:[isWeekendOrHoliday(now)?[660,900]:[840,1260]]};},
+  '湖屋':function(now){
+   if(!(now.getDay()===0||now.getDay()===6||isHoliday(now)))return{closed:true};
+   return{ranges:[[660,1200]],full:true};},
+  '日乃丸温泉':function(now){
+   if(now.getMonth()===0&&now.getDate()===1)return{closed:true};
+   if(!(now.getMonth()===0||now.getMonth()===7)&&now.getDay()===1&&nthWeekday(now)===2)return{closed:true};
+   return{ranges:[[360,540],[900,1380]],full:true};},
+  '砂丘温泉ふれあい会館':function(now){var mo=now.getMonth()+1;
+   var o=isWeekendOrHoliday(now)?540:600,e=(mo>=4&&mo<=9)?1260:1200;return{ranges:[[o,e]]};},
+  '道の駅阿武町 日本海温泉 鹿島の湯':function(now){
+   if(now.getDay()===6)return{ranges:[[600,1320]]};
+   if(now.getDay()===0)return{ranges:[[540,1260]]};
+   return{ranges:[[600,1260]]};},
+  '芸北温泉 芸北オークガーデン':function(now){return{ranges:[[600,isWeekendOrHoliday(now)?1260:1200]]};},
+  '源泉の宿 萩本陣':function(now){
+   if(isWeekendOrHoliday(now))return{ranges:[[780,900],[1080,1260]]};
+   return{ranges:[[780,1260]]};},
+  '海が奏でる癒しの宿 リゾートホテル美萩':function(now){
+   return{ranges:[(now.getDay()===2||now.getDay()===3)?[1020,1320]:[900,1320]]};},
+  '美又温泉うるる':function(now){if(now<new Date(2026,11,20))return{closed:true};return{ranges:[[600,1260]],full:true};},
+  '湖畔の温泉宿くにびき':function(now){return{ranges:[(now.getDay()===1||now.getDay()===2)?[900,1260]:[600,1260]]};},
+  '鳥取ぽかぽか温泉':function(now){return{ranges:[[isWeekendOrHoliday(now)?480:600,1500]]};},
+  '天然温泉 湯屋天神':function(now){
+   if(now.getDay()===2&&(nthWeekday(now)===2||nthWeekday(now)===4))return{ranges:[[960,1380]]};
+   return{ranges:[[540,1380]]};}
+ };
+ function statusOf(name,hours,closed,now){
+  if(/^未確認/.test(hours))return{label:'営業情報未確認',cls:'unknown',open:false};
+  var ov=OVERRIDES[name]?OVERRIDES[name](now):null;
+  if(ov&&ov.unknown)return{label:'営業情報未確認',cls:'unknown',open:false};
+  if(ov&&ov.closed)return{label:'本日定休日',cls:'closed',open:false};
+  var cl=(ov&&ov.full)?false:closedToday(name,hours,closed,now);
+  if(cl===null)return{label:'営業情報未確認',cls:'unknown',open:false};
+  if(cl===true)return{label:'本日定休日',cls:'closed',open:false};
+  var ranges=(ov&&ov.ranges)?ov.ranges:parseRanges(hours);
+  if(!ranges.length)return{label:'営業情報未確認',cls:'unknown',open:false};
+  var mins=now.getHours()*60+now.getMinutes();
+  for(var i=0;i<ranges.length;i++){
+   if(mins>=ranges[i][0]&&mins<ranges[i][1])return{label:'営業中',cls:'open',open:true};
+  }
+  // 深夜営業: 前日の営業が翌日まで続いている場合
+  if(mins<360){
+   var y=addDays(now,-1);
+   var yov=OVERRIDES[name]?OVERRIDES[name](y):null;
+   var ycl=closedToday(name,hours,closed,y);
+   if(ycl!==true&&!(yov&&yov.closed)){
+    var yr=(yov&&yov.ranges)?yov.ranges:ranges;
+    for(var j=0;j<yr.length;j++){
+     if(yr[j][1]>1440&&mins+1440>=yr[j][0]&&mins+1440<yr[j][1])return{label:'営業中',cls:'open',open:true};
+    }
+   }
+  }
+  var firstOpen=Math.min.apply(null,ranges.map(function(r){return r[0];}));
+  if(mins<firstOpen)return{label:'営業時間前',cls:'closed',open:false};
+  return{label:'営業時間外',cls:'closed',open:false};
+ }
+ var now=nowJST();
+ var openOnly=false;
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var unknownCount=0,openCount=0;
+ cards.forEach(function(card){
+  var name=card.querySelector('.onsen-name').textContent.trim();
+  var ivs=card.querySelectorAll('.info-grid .iv');
+  var hours=ivs[0]?ivs[0].textContent.trim():'';
+  var closed=ivs[1]?ivs[1].textContent.trim():'';
+  var st=statusOf(name,hours,closed,now);
+  card.dataset.openNow=st.open?'yes':'no';
+  if(st.cls==='unknown')unknownCount++;
+  if(st.open)openCount++;
+  var badge=document.createElement('span');
+  badge.className='open-badge open-'+st.cls;
+  badge.textContent=st.label;
+  var row=card.querySelector('.badge-row');
+  if(row)row.insertBefore(badge,row.firstChild);
+ });
+ var btn=document.getElementById('open-now-btn');
+ if(btn){
+  btn.textContent='今開いてる（今日）'+openCount+'か所';
+  btn.addEventListener('click',function(){
+   openOnly=!openOnly;
+   btn.classList.toggle('active',openOnly);
+   btn.setAttribute('aria-pressed',openOnly?'true':'false');
+   applyOpen();
+  });
+ }
+ function applyOpen(){
+  cards.forEach(function(card){
+   if(openOnly&&card.dataset.openNow!=='yes'){card.dataset.openHidden='1';}
+   else{delete card.dataset.openHidden;}
+  });
+  if(window.__onsenApply)window.__onsenApply();
+  else cards.forEach(function(card){card.style.display=card.dataset.openHidden?'none':'';});
+ }
+ window.__onsenOpenOnly=function(){return openOnly;};
+ window.__onsenUnknownCount=unknownCount;
 })();
 </script>
 </body>
