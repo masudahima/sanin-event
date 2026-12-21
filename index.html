@@ -858,13 +858,13 @@ function placeBadge(e){
 /* カレンダー用のおおまかな地域分け（チップ絞り込み） */
 var calRegion='all';
 var CAL_REGIONS=[
- {id:'hagi-masuda',label:'萩・益田',color:'#c74336',cities:['萩市','益田市','津和野町','吉賀町'],chips:['その他']},
- {id:'hamada-gotsu',label:'浜田・江津',color:'#e07b39',cities:['浜田市','江津市','大田市','川本町','邑南町','美郷町']},
- {id:'izumo-matsue',label:'出雲・松江',color:'#1780b5',cities:['出雲市','松江市','雲南市','安来市','飯南町','奥出雲町'],chips:['島根 県内6か所']},
- {id:'oki',label:'隠岐',color:'#477a2b',cities:['隠岐の島町','海士町','西ノ島町','知夫村']},
- {id:'yonago-sakaiminato',label:'米子・境港',color:'#e0a800',text:'#5c4300',cities:['米子市','境港市','南部町','大山町','伯耆町','日吉津村','江府町','日野町','日南町'],chips:['鳥取 県内6か所']},
+ {id:'tottori',label:'鳥取',color:'#c2437b',cities:['鳥取市','智頭町','若桜町','八頭町','岩美町'],chips:['鳥取 県内6か所']},
  {id:'kurayoshi',label:'倉吉',color:'#d97706',cities:['倉吉市','湯梨浜町','三朝町','北栄町','琴浦町']},
- {id:'tottori',label:'鳥取',color:'#c2437b',cities:['鳥取市','智頭町','若桜町','八頭町','岩美町'],chips:['鳥取 県内6か所']}
+ {id:'yonago-sakaiminato',label:'米子・境港',color:'#e0a800',text:'#5c4300',cities:['米子市','境港市','南部町','大山町','伯耆町','日吉津村','江府町','日野町','日南町'],chips:['鳥取 県内6か所']},
+ {id:'oki',label:'隠岐',color:'#477a2b',cities:['隠岐の島町','海士町','西ノ島町','知夫村']},
+ {id:'izumo-matsue',label:'出雲・松江',color:'#1780b5',cities:['出雲市','松江市','雲南市','安来市','飯南町','奥出雲町'],chips:['島根 県内6か所']},
+ {id:'hamada-gotsu',label:'浜田・江津',color:'#e07b39',cities:['浜田市','江津市','大田市','川本町','邑南町','美郷町']},
+ {id:'hagi-masuda',label:'萩・益田',color:'#c74336',cities:['萩市','益田市','津和野町','吉賀町'],chips:['その他']}
 ];
 function calRegionOf(id){for(var i=0;i<CAL_REGIONS.length;i++){if(CAL_REGIONS[i].id===id)return CAL_REGIONS[i]}return null}
 function calRegionMatch(e){
