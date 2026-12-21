@@ -478,6 +478,13 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .up-filter-row button.on{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(73,49,38,.22)}
 .up-filter-row button.on .dot{background:#fff!important}
 .up-filter-pref button{font-size:13.5px;padding:8px 16px}
+.cal-region-filters{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 8px;margin:0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cal-region-filters::-webkit-scrollbar{display:none}
+.cal-region-filters button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e8d5c4;background:#fff;color:#65483a;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cal-region-filters button .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.cal-region-filters button .cnt{font-size:10.5px;font-weight:700;opacity:.75}
+.cal-region-filters button.on{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(73,49,38,.22)}
+.cal-region-filters button.on .dot{background:#fff!important}
 .up-empty{flex:0 0 auto;width:280px;padding:22px 16px;background:#fff;border:1.5px dashed #e8d5c4;border-radius:16px;color:#8a6a58;font-size:13.5px;font-weight:700;text-align:center}
 .place{color:#fff}
 .place .place-region{opacity:.92}
@@ -624,7 +631,7 @@ body{background:#fffdf8;color:var(--sanin-ink)}
         <h2 id="calTitle"></h2>
         <button id="next" class="nav-btn" aria-label="次の月"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
-      <p class="calendar-hint">日付をタップすると<br>その日のイベントが見られます</p>
+      <div id="calRegionFilters" class="cal-region-filters" role="group" aria-label="カレンダーの地域絞り込み"></div>
       <div class="calendar-wrapper">
         <div class="calendar-weekdays"><span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span></div>
         <div id="calGrid" class="calendar-grid"></div>
@@ -848,8 +855,40 @@ function placeBadge(e){
  var txt=(r.id==='other'||city===r.label)?esc(e.chip):'<span class="place-region">'+esc(r.label)+'</span><span class="place-sep">・</span>'+esc(city);
  return '<span class="place" style="background:'+r.color+';color:'+(r.text||'#fff')+'">'+txt+'</span>';
 }
+/* カレンダー用のおおまかな地域分け（チップ絞り込み） */
+var calRegion='all';
+var CAL_REGIONS=[
+ {id:'hagi-masuda',label:'萩・益田',color:'#c74336',cities:['萩市','益田市','津和野町','吉賀町'],chips:['その他']},
+ {id:'hamada-gotsu',label:'浜田・江津',color:'#e07b39',cities:['浜田市','江津市','大田市','川本町','邑南町','美郷町']},
+ {id:'izumo-matsue',label:'出雲・松江',color:'#1780b5',cities:['出雲市','松江市','雲南市','安来市','飯南町','奥出雲町'],chips:['島根 県内6か所']},
+ {id:'oki',label:'隠岐',color:'#477a2b',cities:['隠岐の島町','海士町','西ノ島町','知夫村']},
+ {id:'yonago-sakaiminato',label:'米子・境港',color:'#e0a800',text:'#5c4300',cities:['米子市','境港市','南部町','大山町','伯耆町','日吉津村','江府町','日野町','日南町'],chips:['鳥取 県内6か所']},
+ {id:'kurayoshi',label:'倉吉',color:'#d97706',cities:['倉吉市','湯梨浜町','三朝町','北栄町','琴浦町']},
+ {id:'tottori',label:'鳥取',color:'#c2437b',cities:['鳥取市','智頭町','若桜町','八頭町','岩美町'],chips:['鳥取 県内6か所']}
+];
+function calRegionOf(id){for(var i=0;i<CAL_REGIONS.length;i++){if(CAL_REGIONS[i].id===id)return CAL_REGIONS[i]}return null}
+function calRegionMatch(e){
+ if(calRegion==='all')return true;
+ var r=calRegionOf(calRegion);if(!r)return true;
+ if(r.chips&&r.chips.indexOf(e.chip)>=0)return true;
+ var city=String(e.chip||'').replace(/^(島根|鳥取|山口)\s*/,'');
+ return r.cities.indexOf(city)>=0;
+}
+function calRegionLabel(){var r=calRegionOf(calRegion);return r?r.label:''}
+function renderCalRegionFilters(){
+ var box=document.getElementById('calRegionFilters');if(!box)return;
+ var items=[{id:'all',label:'すべて',color:'#493126'}].concat(CAL_REGIONS);
+ box.innerHTML=items.map(function(r){
+  var on=calRegion===r.id;
+  var n=r.id==='all'?EV.length:EV.filter(function(e){var keep=calRegion;calRegion=r.id;var m=calRegionMatch(e);calRegion=keep;return m}).length;
+  return '<button type="button" data-cal-region="'+r.id+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(on?' style="background:'+r.color+';color:'+(r.text||'#fff')+'"':'')+'><span class="dot" style="background:'+r.color+'"></span>'+r.label+'<span class="cnt">'+n+'</span></button>';
+ }).join('');
+ box.querySelectorAll('button[data-cal-region]').forEach(function(b){
+  b.onclick=function(){calRegion=b.dataset.calRegion;renderCalRegionFilters();drawCal()};
+ });
+}
 function weekendDates(){var sat=new Date(today);sat.setDate(sat.getDate()-((today.getDay()+1)%7));var sun=new Date(sat);sun.setDate(sun.getDate()+1);return[sat,sun]}
-function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e}).length}
+function countOn(ds){return EV.filter(function(e){return e.d<=ds&&ds<=e.e&&calRegionMatch(e)}).length}
 /* 祝日の赤表示（本番と同じ判定） */
 var _holCache={};
 function jpHolidays(y){
@@ -915,16 +954,17 @@ function drawList(){
   :mode==='saved'
   ?EV.filter(function(e){return isSaved(e)})
   :EV.filter(function(e){return e.d<=ds&&ds<=e.e});
+ if(calRegion!=='all'&&mode!=='saved')list=list.filter(calRegionMatch);
  if(area!=='all')list=list.filter(areaMatch);
  if(ticket)list=list.filter(function(e){return e.tk});
  if(q)list=list.filter(function(e){return (e.t+e.p+e.chip).indexOf(q)>=0});
  document.getElementById('dayTitle').innerHTML=mode==='weekend'
-  ?'今週末('+(wk[0].getMonth()+1)+'/'+wk[0].getDate()+'・'+wk[1].getDate()+')のイベント'
+  ?'今週末('+(wk[0].getMonth()+1)+'/'+wk[0].getDate()+'・'+wk[1].getDate()+')のイベント'+(calRegion!=='all'?'（'+calRegionLabel()+'）':'')
   :mode==='month'
-  ?'これから1か月のイベント'
+  ?'これから1か月のイベント'+(calRegion!=='all'?'（'+calRegionLabel()+'）':'')
   :mode==='saved'
   ?'保存リスト'
-  :(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント';
+  :(sel.getMonth()+1)+'月'+sel.getDate()+'日(<span class="wd">'+WD[sel.getDay()]+'</span>)のイベント'+(calRegion!=='all'?'（'+calRegionLabel()+'）':'');
  document.getElementById('empty').innerHTML=mode==='saved'
   ?'保存したイベントは<br>まだありません'
   :'この日のイベントは<br>まだ登録されていません';
@@ -964,7 +1004,7 @@ function showTop(){
 document.getElementById('backBtn').onclick=showTop;
 /* ===== フッターのリンク ===== */
 function resetListFilters(){
- area='all';areaPref='島根';ticket=false;document.getElementById('q').value='';
+ area='all';areaPref='島根';ticket=false;calRegion='all';renderCalRegionFilters();document.getElementById('q').value='';
  renderAreas();
  document.getElementById('critName').textContent='山陰全域';
  document.getElementById('tkBtn').classList.remove('on');
@@ -1570,6 +1610,7 @@ function startUpcomingAuto(){
  }
 }
 
+renderCalRegionFilters();
 drawCal();
 drawUpcoming();
 if(location.hash==='#detail'){var di=EV.findIndex(function(e){return e.img&&e.free});showDetail(di>=0?di:0)}
