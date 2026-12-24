@@ -104,10 +104,11 @@ button{font-family:inherit;cursor:pointer}
 .crit{flex:0 0 auto;background:#fff;border:1px solid #e3d8f7;border-radius:14px;padding:6px 12px;text-align:left}
 .crit small{display:block;font-size:10px;color:#9a86c4}
 .crit b{font-size:13px;color:#5b21b6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{background:#fff;border:1px solid #e9e1f8;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(91,33,182,.06);display:flex;flex-direction:column}
-.ph{position:relative;background:#efe9fb;aspect-ratio:3/3.4;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;background:#e8f4fb;aspect-ratio:5/7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph-bg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.15) brightness(1.06);opacity:.85}
+.ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .ph .noimg{color:#b7a3dd;font-size:11px;font-weight:700;text-align:center;padding:6px}
 .free{position:absolute;top:5px;left:5px;width:38px;height:38px;background:#34d399;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border:2px dashed rgba(255,255,255,.85);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 2px 6px rgba(4,120,87,.35);animation:kurukuru 14s linear infinite}
 @keyframes kurukuru{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -166,8 +167,8 @@ p,.note,.empty,.card h3{text-wrap:pretty}
 .day-tabs button.on span{opacity:.92}
 
 /* 一覧: カード */
-.place{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:3px 8px;line-height:1.4}
-.card h3{font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.01em;color:#2e1f52;min-height:39px}
+.place{font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 8px;line-height:1.4}
+.card h3{font-size:14px;font-weight:800;line-height:1.45;letter-spacing:.01em;color:#2e1f52;min-height:41px;padding:6px 9px 0}
 .meta{font-size:12px;font-weight:700;color:#6d5f8f;letter-spacing:.01em}
 .meta .f{font-size:11px}
 .free{font-family:'Zen Maru Gothic',sans-serif;letter-spacing:.04em}
@@ -464,7 +465,7 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .upcoming-viewport.is-dragging{cursor:grabbing}
 .upcoming-lane{display:flex;gap:10px;width:max-content}
 .up-card{flex:0 0 auto;width:152px}
-.up-card .ph{aspect-ratio:3/3.4}
+.up-card{width:168px}
 .up-card .meta{white-space:normal;line-height:1.5}
 .up-card .up-date{display:block;font-weight:800;color:var(--sanin-coral-dark)}
 .up-card .up-time{font-variant-numeric:tabular-nums}
@@ -533,7 +534,9 @@ body{background:#fffdf8;color:var(--sanin-ink)}
 .guide-card-text{font-size:13.5px;color:#765849;margin-top:6px;line-height:1.7}
 .guide-card-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:'Zen Maru Gothic',sans-serif;font-size:14px;font-weight:900;color:var(--sanin-sky-dark)}
 .guide-card-more .arr{font-size:16px}
-.guide-card-visual{flex:0 0 34%;background:linear-gradient(180deg,#bfe6f7 0%,#e8f6fd 55%,#fdf3d8 100%);display:flex;align-items:flex-end}
+.guide-card-visual{flex:0 0 38%;display:flex;flex-direction:column;gap:2px;background:#fff}
+.guide-card-visual img{flex:1 1 0;min-height:0;width:100%;object-fit:cover;display:block}
+.guide-card-src{font-size:10px;color:#9a86c4;text-align:right;margin:0 2px 8px}
 .guide-card-visual svg{display:block;width:100%;height:auto}
 
 /* ===== ハンバーガーメニュー（益田サイトと同じ形、山陰版配色） ===== */
@@ -667,8 +670,9 @@ body{background:#fffdf8;color:var(--sanin-ink)}
         <span class="guide-card-text" style="display:block">名所・温泉・まち歩き</span>
         <span class="guide-card-more">ガイドを見る <span class="arr">→</span></span>
       </span>
-      <span class="guide-card-visual" aria-hidden="true"><svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg"><circle cx="102" cy="34" r="17" fill="#f6c945"/><path d="M0 108 Q35 62 70 96 T140 88 V150 H0 Z" fill="#79b94a"/><path d="M0 126 Q40 96 78 118 T140 112 V150 H0 Z" fill="#477a2b"/><path d="M8 140 q10-8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#55aee0" stroke-width="4" stroke-linecap="round"/></svg></span>
+      <span class="guide-card-visual"><img src="https://izumo-kankou.gr.jp/files/w016_2019012816412977702.jpg" alt="出雲大社" loading="lazy"><img src="https://www.matsue-castle.jp/theme/matsue-castle/img/top/top_highlight_ph_01.jpg" alt="松江城" loading="lazy"><img src="https://www.tottori-guide.jp/files/22606.jpg?1361341605" alt="鳥取砂丘" loading="lazy"></span>
     </a>
+    <p class="guide-card-src">写真：出雲大社（出雲観光協会）・松江城（松江城公式）・鳥取砂丘（とっとり旅）</p>
 
     <!-- 山陰のいいもの 横流れ -->
     <section class="iimono-section" id="iimonoSection" aria-label="山陰のいいもの">
@@ -981,7 +985,7 @@ function drawList(){
   :'この日のイベントは<br>まだ登録されていません';
  document.getElementById('dayCount').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.map(function(e){
-  return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細">'+'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
+  return '<article class="card" data-i="'+EV.indexOf(e)+'" role="button" tabindex="0" aria-label="'+esc(e.t)+'の詳細">'+'<div class="ph">'+(e.img?'<span class="ph-bg" style="background-image:url(&quot;'+esc(e.img)+'&quot;)"></span><img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
   +placeBadge(e)+'<h3>'+esc(e.t)+'</h3>'
   +'<p class="meta">'+esc(e.time||'時間未定')+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
  }).join('');
@@ -1514,7 +1518,7 @@ function drawUpcoming(){
  function cardHtml(e,clone){
   var dateTxt=e.d<ts?'開催中 〜'+dp(e.e)+'まで':dp(e.d)+(e.e!==e.d?' 〜'+dp(e.e):'');
   return '<article class="card up-card" data-i="'+EV.indexOf(e)+'" data-region="'+eventRegion(e).id+'" role="button" tabindex="'+(clone?-1:0)+'"'+(clone?' aria-hidden="true"':' aria-label="'+esc(e.t)+'の詳細"')+'>'
-   +'<div class="ph">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
+   +'<div class="ph">'+(e.img?'<span class="ph-bg" style="background-image:url(&quot;'+esc(e.img)+'&quot;)"></span><img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="noimg">写真なし</span>')+(e.free?'<span class="free">無料</span>':'')+'</div>'
    +placeBadge(e)+'<h3>'+esc(e.t)+'</h3>'
    +'<p class="meta"><span class="up-date">'+esc(dateTxt)+'</span><span class="up-time">'+esc(e.time||'時間未定')+'</span>'+(e.free?'<span class="f">無料</span>':'')+'</p></article>';
  }
@@ -1717,5 +1721,7 @@ else if(location.hash==='#list'){sel=new Date(today);showList()}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden)setOpen(false)});
 })();
 </script>
+<button id="toTopBtn" type="button" aria-label="上に戻る" style="position:fixed;right:14px;bottom:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid #1e4257;background:#fff;color:#c74336;font-size:20px;font-weight:900;box-shadow:3px 3px 0 rgba(30,66,87,.25);display:none;cursor:pointer">↑</button>
+<script>(function(){var b=document.getElementById('toTopBtn');addEventListener('scroll',function(){b.style.display=scrollY>700?'block':'none'},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});})();</script>
 </body>
 </html>
