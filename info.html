@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情報ください｜山陰イベントカレンダー</title>
+<meta name="description" content="山陰のお店のオープン・閉店、気になる工事、イベント情報などを教えてください。島根・鳥取の地元情報を募集しています。投稿は確認してから掲載します。">
+<link rel="canonical" href="https://sanin-event.com/info.html">
+<meta property="og:title" content="情報ください｜山陰イベントカレンダー">
+<meta property="og:description" content="山陰のお店のオープン・閉店、気になる工事、イベント情報などを教えてください。投稿は確認してから掲載します。">
+<meta property="og:url" content="https://sanin-event.com/info.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<link rel="apple-touch-icon" href="https://mrscrbscfktbcpgvajmc.supabase.co/storage/v1/object/public/event-images/sanin-logo-20261219.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sanin-ink:#493126;--sanin-coral:#e85d4f;--sanin-coral-dark:#c74336;--sanin-orange:#f39c12;--sanin-pink:#f28bb4;--sanin-sky:#55aee0;--sanin-sky-dark:#17658f;--sanin-green:#79b94a;--sanin-green-dark:#477a2b;--sanin-yellow:#f6c945;--sanin-cream:#fff8ec;--sanin-peach:#f3d2bd;--accent:#e85d4f;--accent-dark:#c74336}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:#fffdf8;color:var(--sanin-ink);font-size:15px;line-height:1.85}
+.page-header{background:var(--sanin-cream);border-bottom:2px solid var(--sanin-peach);position:sticky;top:0;z-index:50}
+.page-header-inner{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.page-back{font-size:20px;font-weight:900;color:var(--sanin-ink);text-decoration:none;line-height:1;padding:8px 6px}
+.page-header-title{flex:1;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:19px;font-weight:900}
+.page-header-spacer{width:32px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.breadcrumb{font-size:13px;color:#8a6a58;margin:16px 2px 10px}
+.breadcrumb a{color:var(--sanin-sky-dark);font-weight:700}
+.hero{background:var(--sanin-cream);border:1.5px solid var(--sanin-peach);border-radius:22px;padding:20px 18px;margin-bottom:8px}
+.hero h1{font-family:'Zen Maru Gothic',sans-serif;font-size:25px;font-weight:900;line-height:1.4}
+.hero p{margin-top:8px;color:#5d4638}
+.card{background:#fff;border:1.5px solid var(--sanin-peach);border-radius:22px;padding:6px 18px 20px;margin-top:16px;box-shadow:0 3px 0 rgba(232,93,79,.08)}
+.card h2{font-family:'Zen Maru Gothic',sans-serif;font-size:18px;font-weight:900;margin:24px 0 8px;padding-left:11px;border-left:5px solid var(--accent);line-height:1.45}
+.card p{margin-bottom:11px;color:#4d382c}
+.card ul{padding-left:21px;margin-bottom:11px;color:#4d382c}
+.card li{margin-bottom:4px}
+.note{background:#eef7fd;border:1px solid #c4e3f5;border-radius:14px;padding:12px 15px;font-size:13.5px;line-height:1.75;color:#3d5a6b;margin:12px 0}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--sanin-peach);background:#fff;color:var(--sanin-ink);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--sanin-coral-dark);border-color:var(--sanin-coral-dark);color:#fff}
+.tip{background:#fff;border:1.5px solid var(--sanin-peach);border-radius:18px;padding:14px 16px;margin-top:12px;box-shadow:0 3px 0 rgba(232,93,79,.08)}
+.tip-meta{font-size:12.5px;color:#a08a78;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.badge{border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
+.badge-unverified{background:#fdf0d5;color:#8a5a00}
+.badge-verified{background:#e2f2da;color:var(--sanin-green-dark)}
+.tip-body{margin-top:6px;color:#4d382c;white-space:pre-wrap;word-break:break-word}
+.tip-reply{background:#fdf1e3;border-radius:12px;padding:10px 13px;margin-top:10px;font-size:13.5px;line-height:1.75;color:#5d4638;white-space:pre-wrap;word-break:break-word}
+.tip-reply b{font-family:'Zen Maru Gothic',sans-serif}
+.list-msg{text-align:center;color:#8a6a58;padding:26px 10px;font-size:14px}
+label.f-label{display:block;font-weight:700;font-size:13.5px;margin:14px 0 5px}
+.f-input,.f-select,.f-textarea{width:100%;border:1.5px solid var(--sanin-peach);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fffdf8;color:var(--sanin-ink)}
+.f-textarea{min-height:110px;resize:vertical;line-height:1.7}
+.f-input:focus,.f-select:focus,.f-textarea:focus{outline:2px solid var(--sanin-sky);outline-offset:1px}
+.f-count{font-size:12px;color:#a08a78;text-align:right;margin-top:3px}
+.hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
+.submit-btn{display:block;width:100%;text-align:center;background:var(--accent);color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:16px;border:none;border-radius:16px;padding:15px 12px;margin:18px 0 6px;box-shadow:0 3px 0 rgba(73,49,38,.22);cursor:pointer}
+.submit-btn:disabled{opacity:.55;cursor:default}
+.form-msg{border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.75;margin-top:12px;display:none}
+.form-msg.ok{display:block;background:#e2f2da;color:#2e5b1e}
+.form-msg.err{display:block;background:#fde8e5;color:#8c2b20}
+.page-footer{margin-top:34px;padding-top:20px;border-top:1.5px solid var(--sanin-peach);text-align:center}
+.page-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+.page-footer a{font-size:13.5px;font-weight:700;color:var(--sanin-ink);text-decoration:none}
+.page-footer a:hover{color:var(--sanin-coral-dark)}
+.footer-brand{font-family:'Zen Maru Gothic',sans-serif;font-size:17px;font-weight:900;margin-top:18px}
+.footer-copy{font-size:11.5px;color:#a08a78;margin-top:5px}
+</style>
+</head>
+<body>
+<header class="page-header"><div class="page-header-inner">
+<a class="page-back" href="index.html" aria-label="トップに戻る">←</a>
+<p class="page-header-title">情報ください</p><span class="page-header-spacer"></span>
+</div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="index.html">ホーム</a> ／ 情報ください</p>
+<section class="hero">
+<h1>情報ください</h1>
+<p>山陰のお店のオープン・閉店、気になる工事、イベント情報などを教えてください。「あそこ、何ができるんだろう？」という疑問も大歓迎です。投稿は確認してから掲載します。</p>
+</section>
+
+<section class="card">
+<h2>投稿のルール</h2>
+<ul>
+<li>誹謗中傷・個人情報・宣伝・犯罪に関わる投稿は掲載しません。</li>
+<li>未確認の情報は「未確認」と表示します。</li>
+<li>公式で確認できたものは、イベント一覧などへ反映する場合があります。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>みなさんからの情報</h2>
+<div class="chips" id="regionChips" role="group" aria-label="地域で絞り込む"></div>
+<div id="tipList"><p class="list-msg">読み込んでいます…</p></div>
+</section>
+
+<section class="card">
+<h2>情報を送る</h2>
+<form id="tipForm" novalidate>
+<label class="f-label" for="fName">名前（任意・空なら匿名）</label>
+<input class="f-input" id="fName" type="text" maxlength="30" autocomplete="off" placeholder="匿名でもOK">
+<label class="f-label" for="fCity">市町村</label>
+<input class="f-input" id="fCity" type="text" maxlength="30" autocomplete="off" placeholder="例：益田市">
+<label class="f-label" for="fRegion">地域</label>
+<select class="f-select" id="fRegion">
+<option value="tottori">鳥取</option>
+<option value="kurayoshi">倉吉</option>
+<option value="yonago">米子・境港</option>
+<option value="oki">隠岐</option>
+<option value="izumo-matsue">出雲・松江</option>
+<option value="hamada-gotsu">浜田・江津</option>
+<option value="hagi-masuda">萩・益田</option>
+<option value="other">その他</option>
+</select>
+<label class="f-label" for="fBody">情報の内容</label>
+<textarea class="f-textarea" id="fBody" maxlength="500" placeholder="例：駅前の空き店舗で工事が始まっていました。何ができるか知っている方いますか？"></textarea>
+<div class="f-count"><span id="fCount">0</span> / 500字</div>
+<input class="hp" id="fHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="submit-btn" id="fSubmit" type="submit">送信する</button>
+<div class="form-msg" id="formMsg" role="status"></div>
+<div class="note">送信された情報は、内容を確認してから掲載します。すぐに表示されるわけではありませんので、ご了承ください。</div>
+</form>
+</section>
+
+<footer class="page-footer">
+<nav aria-label="サイト情報">
+<a href="about.html">運営者情報</a>
+<a href="contact.html">お問い合わせ</a>
+<a href="privacy.html">プライバシーポリシー</a>
+<a href="index.html">トップ（カレンダー）</a>
+</nav>
+<p class="footer-brand">山陰イベントカレンダー</p>
+<p class="footer-copy">島根と鳥取の「今日どこ行く？」を、カレンダーで見つける。</p>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var SUPABASE_URL='https://mrscrbscfktbcpgvajmc.supabase.co';
+var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yc2NyYnNjZmt0YmNwZ3Zham1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMzczODMsImV4cCI6MjEwODgxMzM4M30.SQE9FoOqwi56ckUZjrLyT1rXMo7dW6e4ScKUCcfrZQo';
+var REGIONS=[['tottori','鳥取'],['kurayoshi','倉吉'],['yonago','米子・境港'],['oki','隠岐'],['izumo-matsue','出雲・松江'],['hamada-gotsu','浜田・江津'],['hagi-masuda','萩・益田']];
+var pageOpenedAt=Date.now();
+var tips=[];
+var currentRegion='all';
+
+function esc(s){
+  return String(s==null?'':s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function fmtDate(iso){
+  if(!iso)return'';
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return'';
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+function isVerified(t){
+  return t.verified===true||t.is_verified===true||t.confirmed===true;
+}
+function renderChips(){
+  var box=document.getElementById('regionChips');
+  var names=[['all','すべて']].concat(REGIONS);
+  box.innerHTML=names.map(function(r){
+    return '<button type="button" class="chip" data-region="'+esc(r[0])+'" aria-pressed="'+(r[0]===currentRegion)+'">'+esc(r[1])+'</button>';
+  }).join('');
+  var btns=box.querySelectorAll('.chip');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      currentRegion=this.getAttribute('data-region');
+      renderChips();
+      renderList();
+    });
+  }
+}
+function renderList(){
+  var box=document.getElementById('tipList');
+  var rows=tips.filter(function(t){
+    return currentRegion==='all'||t.region===currentRegion;
+  });
+  if(!rows.length){
+    box.innerHTML='<p class="list-msg">まだ投稿がありません。最初の情報を教えてください</p>';
+    return;
+  }
+  box.innerHTML=rows.map(function(t){
+    var name=t.name?esc(t.name):'匿名';
+    var city=t.city?esc(t.city):(t.municipality?esc(t.municipality):'');
+    var body=t.body||t.content||t.message||'';
+    var badge=isVerified(t)
+      ?'<span class="badge badge-verified">確認済み</span>'
+      :'<span class="badge badge-unverified">未確認</span>';
+    var meta=name+(city?' ・ '+city:'')+(fmtDate(t.created_at)?' ・ '+fmtDate(t.created_at):'');
+    var reply=t.admin_reply
+      ?'<div class="tip-reply"><b>運営より</b><br>'+esc(t.admin_reply)+'</div>'
+      :'';
+    return '<article class="tip"><div class="tip-meta"><span>'+meta+'</span>'+badge+'</div>'
+      +'<div class="tip-body">'+esc(body)+'</div>'+reply+'</article>';
+  }).join('');
+}
+function loadTips(){
+  fetch(SUPABASE_URL+'/rest/v1/sanin_tips?status=eq.approved&order=created_at.desc&limit=100',{
+    headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}
+  }).then(function(res){
+    if(!res.ok)throw new Error('load failed');
+    return res.json();
+  }).then(function(data){
+    tips=Array.isArray(data)?data:[];
+    renderList();
+  }).catch(function(){
+    document.getElementById('tipList').innerHTML=
+      '<p class="list-msg">投稿を読み込めませんでした。少し時間をおいて、もう一度開いてみてください。</p>';
+  });
+}
+
+var NG_WORDS=['副業で稼','簡単に稼げる','無料プレゼント企画','フォロワー買','死ね','殺す','うざい','クソ','バカ野郎','アホ'];
+function showMsg(kind,text){
+  var m=document.getElementById('formMsg');
+  m.className='form-msg '+kind;
+  m.textContent=text;
+}
+document.getElementById('fBody').addEventListener('input',function(){
+  document.getElementById('fCount').textContent=String(this.value.length);
+});
+document.getElementById('tipForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(document.getElementById('fHp').value){return;}
+  if(Date.now()-pageOpenedAt<3000){
+    showMsg('err','送信が早すぎます。少し待ってから、もう一度お試しください。');
+    return;
+  }
+  var name=document.getElementById('fName').value.trim();
+  var city=document.getElementById('fCity').value.trim();
+  var region=document.getElementById('fRegion').value;
+  var body=document.getElementById('fBody').value.trim();
+  if(!city){
+    showMsg('err','市町村を書いてください。');
+    return;
+  }
+  if(body.length<5||body.length>500){
+    showMsg('err','情報の内容は5〜500字で書いてください。');
+    return;
+  }
+  var links=body.match(/https?:\/\/|www\./gi);
+  if(links&&links.length>=3){
+    showMsg('err','リンクが多すぎます。リンクは2つまでにしてください。');
+    return;
+  }
+  for(var i=0;i<NG_WORDS.length;i++){
+    if(body.indexOf(NG_WORDS[i])!==-1||name.indexOf(NG_WORDS[i])!==-1){
+      showMsg('err','その言葉を含む投稿は送れません。表現を変えてお試しください。');
+      return;
+    }
+  }
+  var last=0;
+  try{last=Number(localStorage.getItem('sanin_tip_last')||0);}catch(e){}
+  if(last&&Date.now()-last<60000){
+    showMsg('err','連続投稿は1分あけてください。少し待ってからお試しください。');
+    return;
+  }
+  var btn=document.getElementById('fSubmit');
+  btn.disabled=true;
+  fetch(SUPABASE_URL+'/rest/v1/sanin_tips',{
+    method:'POST',
+    headers:{
+      'apikey':SUPABASE_ANON_KEY,
+      'Authorization':'Bearer '+SUPABASE_ANON_KEY,
+      'Content-Type':'application/json',
+      'Prefer':'return=minimal'
+    },
+    body:JSON.stringify({name:name||'匿名',city:city,region:region,body:body})
+  }).then(function(res){
+    if(!res.ok)throw new Error('post failed');
+    try{localStorage.setItem('sanin_tip_last',String(Date.now()));}catch(e){}
+    document.getElementById('fBody').value='';
+    document.getElementById('fCount').textContent='0';
+    showMsg('ok','ありがとうございます。確認してから掲載します');
+  }).catch(function(){
+    showMsg('err','送信できませんでした。少し時間をおいて、もう一度お試しください。');
+  }).then(function(){
+    btn.disabled=false;
+  });
+});
+
+renderChips();
+loadTips();
+})();
+</script>
+</body>
+</html>
