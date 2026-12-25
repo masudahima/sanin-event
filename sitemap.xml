@@ -221,11 +221,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sanin-event.com/events/20261101-b45c1b7d89.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sanin-event.com/events/20261107-7446d10a51.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -301,22 +296,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sanin-event.com/events/20261126-60d070cb3e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sanin-event.com/events/20261127-047af0f9e3.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://sanin-event.com/events/20261127-b5af8a26c9.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261128-d273179b4f.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -332,11 +317,6 @@
   </url>
   <url>
     <loc>https://sanin-event.com/events/20261201-5cdb047a6b.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261201-b40de5dbd2.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -361,17 +341,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sanin-event.com/events/20261202-755dae6099.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sanin-event.com/events/20261202-8e9c36ddee.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261202-0a16d97614.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -417,11 +387,6 @@
   </url>
   <url>
     <loc>https://sanin-event.com/events/20261208-f9a3237656.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261208-af15c5ebdc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
