@@ -141,11 +141,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sanin-event.com/events/20261001-2583496faa.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sanin-event.com/events/20261001-c625db7951.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -537,16 +532,6 @@
   </url>
   <url>
     <loc>https://sanin-event.com/events/20261227-523b77307b.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261227-f80126463e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sanin-event.com/events/20261229-3fba0f5bd0.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
